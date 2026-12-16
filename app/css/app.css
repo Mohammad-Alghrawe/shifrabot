@@ -832,3 +832,38 @@ code { font: 12px var(--mono); background: rgba(255,255,255,.07); padding: 1px 4
 .quiz-widget.done .qw-rq { color: var(--text); }
 .quiz-widget.done .qw-ra { color: var(--dim); font-size: 11px; }
 .qw-score { margin-top: 10px; text-align: center; }
+
+/* ---------- phones (≤ 640 px) ----------
+   Stacked layout from the 980 px rule above, plus: a top bar that wraps instead of overflowing,
+   a course map that fits, and 16 px text in every field (iOS zooms the page on smaller fields). */
+@media (max-width: 640px) {
+  .topbar { flex-wrap: wrap; gap: 6px 8px; padding: 6px 10px; }
+  .topbar .spacer { flex: 1 0 100%; height: 0; }          /* buttons go to a second row */
+  .topbar .btn-sm { padding: 5px 9px; }
+  .brand-small { font-size: 14px; letter-spacing: 2px; }
+  .badge, .top-check, .link-info { display: none; }
+  .banner { flex-wrap: wrap; font-size: 12px; }
+
+  .ide-bar { flex-wrap: wrap; gap: 6px; }
+  .ide-bar .p-select { flex: 1 1 40%; }
+  .ide-ex { width: auto; }
+  .side { height: 85vh; }
+  .stage { order: -1; min-height: 0; padding: 30px 12px 8px; }   /* robot first: Run, and see the face change */
+  .robot { width: min(100%, 64vw, 34vh * 1.25); }
+  .robot-caption { font-size: 11px; margin-top: 6px; }
+  .code { height: 62vh; }
+
+  /* text fields: 16 px so the page does not zoom when you type */
+  .ed { font-size: 16px; }   /* the text box and the highlight inherit it together; line height stays 20 px (editor.js LH) */
+  .term-scr, .term-in, .vz-in, select, input[type="text"] { font-size: 16px; }
+
+  .q-back { padding: 8px; align-items: flex-start; }
+  .q-card { padding: 16px 14px; border-radius: 14px; max-height: calc(100vh - 16px); }
+  .q-map-top { flex-wrap: wrap; gap: 8px; }
+  .q-map-title { font-size: 18px; letter-spacing: 2px; }
+  .q-map .q-grid, .q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .q-node { padding: 12px 4px 8px; }
+  .q-node-title { font-size: 12px; }
+  .q-welcome { font-size: 12px; }
+  .q-lesson .q-card { height: calc(100vh - 16px); }
+}

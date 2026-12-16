@@ -22,3 +22,8 @@
   opacity: .85;
 }
 .we-badge:hover { opacity: 1; }
+
+/* phones: no room for the badge, it would cover buttons (the lesson's Back, the quiz) */
+@media (max-width: 640px) {
+  .we-badge { display: none; }
+}
