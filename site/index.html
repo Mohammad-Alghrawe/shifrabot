@@ -1,124 +1,202 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShifraBot · learn C by writing into a robot's memory</title>
-<meta name="description" content="ShifraBot teaches C from zero: a browser app with a real C compiler and a 26-unit course, and a small robot whose face is a 23-byte struct.">
+<title>ShifraBot — Learn C by writing into a robot's memory</title>
+<meta name="theme-color" content="#0B1020">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="ar" href="ar.html">
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
+<div><div class="sc-host"><div class="l1"><div class="l2">
+<div class="l3">
+<div class="l4"><span class="l5"></span><span class="l5"></span></div>
+<span class="l6">ShifraBot</span>
+<span class="l7">v{{VERSION}}</span>
+</div>
+<div class="l8">
+<a class="l9" href="#how">How it works</a>
+<a class="l9" href="#inside">Inside</a>
+<a class="l9" href="#build">Build</a>
+<a class="l9" href="#grow">Add-ons</a>
+<a class="l9" href="#teachers">Teachers</a>
+<a class="l9" href="#opensource">Open source</a>
+<a class="l10" href="https://buymeacoffee.com/" rel="noopener" target="_blank">☕ Support</a>
+<a class="l11" href="ar.html">العربية</a>
+</div></div><div class="l12">
+<div class="l13">
+<div class="l14">Educational robot · C language · from zero</div>
+<h1 class="l15">Learn C by writing into <span class="l16">a robot's memory</span></h1>
+<div class="l17">A Swiss Army knife for anyone who wants to go deep into tech</div>
+<p class="l18">ShifraBot is a small robot whose face is your program's memory. Every line of C you write changes real bytes — and you see it instantly on its face: a word, a glance, a mood, a color.</p>
+<div class="l19">
+<a class="l20" href="app/">Try the virtual robot</a>
+<a class="l21" href="#teachers">For teachers &amp; schools</a>
+</div>
+<p class="l22">Runs in Chrome · nothing to install · with or without the robot</p>
+</div>
+<div class="l23">
+<div>
+<img alt="The ShifraBot robot showing Hello, SHIFRA! on its screen" class="l24" loading="lazy" src="img/landing/d5958f4ee5.webp"/>
+<div class="l25"><span>3D render of the real case · ShifraBot</span><span class="l26" dir="ltr">0x1000 · 23 bytes</span></div>
+</div>
+<div class="l27" dir="ltr">
+<div class="l28">hello.c</div>
+<div><span class="l29">#include</span> <span class="l30">"shifrabot.h"</span></div>
+<div><span class="l29">#include</span> <span class="l30">&lt;string.h&gt;</span></div>
+<div class="l31"></div>
+<div><span class="l32">int</span> main(<span class="l32">void</span>) {</div>
+<div>  strcpy(face.message, <span class="l30">"Hello, SHIFRA!"</span>);</div>
+<div>  face.look_x = <span class="l33">40</span>;  <span class="l34">// look right</span></div>
+<div><span class="l29">return</span> (<span class="l33">0</span>);</div>
+<div>}</div>
+</div>
+</div></div><div class="l35" id="how">
+<div class="l36">
+<h2 class="l37">How it works</h2>
+<p class="l38">ShifraBot's face is a 23-byte <span class="l26">struct</span> in memory. Students don't learn C from a distance — they watch every byte change.</p>
+<div class="l39">
+<div class="l40">
+<div class="l41">01 · Write</div>
+<h3 class="l42">Real C code</h3>
+<p class="l43">An editor, multiple files, and a terminal with cc, make and valgrind — like the pros use.</p>
+</div>
+<div class="l40">
+<div class="l41">02 · Run</div>
+<h3 class="l42">See the memory</h3>
+<p class="l43">The memory movie steps line by line: variables, pointers, the stack and the heap.</p>
+</div>
+<div class="l40">
+<div class="l41">03 · Watch</div>
+<h3 class="l42">The robot responds</h3>
+<p class="l43">The bytes reach the robot over WiFi and its face changes. Even a bug becomes a lesson you can see.</p>
+</div>
+</div>
+</div></div><div class="l44">
+<div aria-hidden="true" class="l45">“</div>
+<div class="l46">Teach me and I forget;</div>
+<div class="l47">show me and I remember;</div>
+<div class="l48">let me do it and I <span class="l30">understand.</span></div>
+<div class="l49">Ancient Chinese proverb · after Xunzi</div>
+<div class="l50">That is exactly what ShifraBot does.</div></div><div class="l51" id="build">
+<div class="l52">Learn while you build</div>
+<h2 class="l37">Every part you assemble is a lesson</h2>
+<p class="l53">Learning starts before the first line of code: students assemble ShifraBot by hand, and every layer shows how things work on the inside.</p><p class="build-guide"><a class="l21" href="build.html">Step-by-step assembly guide →</a></p>
+<div class="l54">
+<div class="l55">
+<img alt="Exploded 3D view of ShifraBot’s layers" class="l56" loading="lazy" src="img/landing/45f70222f4.png"/>
+<div class="l57">From the real case model: Bezel · Screen + ESP32 board · Mid plate · Back shell</div>
+</div>
+<div class="l58">
+<div class="l59"><div class="l60"><h3 class="l61">Electronics</h3><p class="l62">The board, the chip, power and wiring — what happens inside a device.</p></div><div class="l60"><h3 class="l61">Networking</h3><p class="l62">WiFi, addresses and WebSockets — how a computer talks to the robot.</p></div><div class="l60"><h3 class="l61">C programming</h3><p class="l62">From the first write() to a multi-file project with a Makefile.</p></div><div class="l60"><h3 class="l61">Cybersecurity</h3><p class="l62">A real buffer overflow that changes the robot’s mood — then how to stop it.</p></div><div class="l60"><h3 class="l61">Linux &amp; terminal</h3><p class="l62">cc, make and valgrind — the same tools the pros use.</p></div><div class="l60"><h3 class="l61">Memory &amp; hardware</h3><p class="l62">Bytes, addresses, stack and heap — you see all of it.</p></div></div>
+<p class="l63">…and much more: embedded systems, sensors, signal processing and engineering thinking.</p>
+</div>
+</div></div><div class="l35" id="benefits"><div class="l51">
+<div class="l52">What students learn</div>
+<h2 class="l37">The benefits, step by step: from the first line to a full project</h2>
+<p class="l64">Each stage builds on the one before. Students start with software and its real problems, move on to the device and networking, and finish with a project of their own.</p><div class="l65"><span class="l66">1 · Software</span><span class="l67">Understand what really happens inside a program</span></div><div class="l68"><div class="l69"><div class="l70"><span class="l71" dir="ltr">01</span><h3 class="l72">C fundamentals</h3></div><p class="l62">Variables, types, conditions, loops and functions, with every line showing up instantly on the robot’s face.</p><div class="l73" dir="ltr">face.mood = 1;</div></div><div class="l69"><div class="l70"><span class="l71" dir="ltr">02</span><h3 class="l72">The compiler</h3></div><p class="l62">How code becomes a program: compile, link and make, plus reading and fixing errors and warnings.</p><div class="l73" dir="ltr">cc -Wall -Werror main.c</div></div><div class="l69"><div class="l70"><span class="l71" dir="ltr">03</span><h3 class="l72">Memory</h3></div><p class="l62">Bytes, addresses, pointers and structs, with real problems like out-of-bounds arrays and overflow.</p><div class="l73" dir="ltr">char message[16];</div></div><div class="l69"><div class="l70"><span class="l71" dir="ltr">04</span><h3 class="l72">Debugging</h3></div><p class="l62">Finding bugs methodically instead of guessing: a memory view, and a grader that compares output byte by byte.</p><div class="l73" dir="ltr">0x1000 · 23 bytes</div></div></div><div class="l65"><span class="l66">2 · Device &amp; connectivity</span><span class="l67">Code that controls something real</span></div><div class="l68"><div class="l69"><div class="l70"><span class="l71" dir="ltr">05</span><h3 class="l72">Electronics</h3></div><p class="l62">The ESP32 board, screen, touch, battery and temperature: code reading and writing a real device.</p><div class="l73" dir="ltr">battery · temp · touch</div></div><div class="l69"><div class="l70"><span class="l71" dir="ltr">06</span><h3 class="l72">Networking</h3></div><p class="l62">WiFi, WebSocket, data packets and an open protocol between the app and the robot.</p><div class="l73" dir="ltr">ws://shifrabot.local</div></div><div class="l69"><div class="l70"><span class="l71" dir="ltr">07</span><h3 class="l72">Radio &amp; cybersecurity</h3><span class="l74">with add-ons</span></div><p class="l62">Signals, frequencies and spectrum analysis, why memory bugs become security holes, and how to protect data.</p><div class="l73" dir="ltr">433.920 MHz</div></div></div><div class="l65"><span class="l66">3 · Project</span><span class="l67">Everything they learned, in one piece of work</span></div><div class="l68"><div class="l69"><div class="l70"><span class="l71" dir="ltr">08</span><h3 class="l72">Your own project</h3></div><p class="l62">Students assemble and program the robot, add their own part, then share it with others as open source.</p><div class="l73" dir="ltr">your_idea.c</div></div></div></div></div><div class="l51" id="inside">
+<h2 class="l37">What's inside</h2>
+<p class="l38">A complete path from "what is a program?" to a real multi-file project with a Makefile.</p>
+<div class="l75">
+<div class="l76"><div class="l77">26</div><div class="l78">course units</div></div>
+<div class="l76"><div class="l77">64</div><div class="l78">exercises, auto-graded</div></div>
+<div class="l76"><div class="l77">10</div><div class="l78">robot missions</div></div>
+<div class="l76"><div class="l77">15</div><div class="l78">"Build your own ShifraBot" stages</div></div>
+<div class="l76"><div class="l77">140</div><div class="l78">quiz questions on its screen</div></div>
+</div>
+<div class="l79">
+<div class="l80"><h3 class="l81">Touch quiz</h3><p class="l82">The full question appears on the robot's screen; tap one of four big answer boxes (A / B / C / D).</p></div>
+<div class="l80"><h3 class="l81">Focus mode</h3><p class="l82">A Pomodoro timer that runs on the robot itself — take it to your desk and study.</p></div>
+<div class="l80"><h3 class="l81">Errors that teach</h3><p class="l82">gcc-style messages with a plain explanation: buffer overflow, memory leaks, dangling pointers…</p></div>
+</div></div><div class="l83" id="quiz">
+<div class="l84">Quiz on its face</div>
+<h2 class="l37">The robot asks. You answer by touch.</h2>
+<p class="l85">The whole question at the top of the screen, and four big answer boxes below it: just tap your answer. The answers change places every time, and the face comes back to react: a wink when you are right, the right answer and what to review when you are wrong. 140 standalone questions cover all 26 units, and you can take the robot away from the computer.</p>
+<div class="l86"><div class="l87"><img alt="The robot shows a full question with four answer boxes" class="l24" loading="lazy" src="img/landing/d954600524.webp"/><div class="l88">1 · The full question and 4 answers</div></div><div class="l87"><img alt="The right answer box turns green after the tap" class="l24" loading="lazy" src="img/landing/57c11a2a14.webp"/><div class="l88">2 · Tap a box: the right one turns green</div></div><div class="l87"><img alt="The robot smiles, winks and says Great job!" class="l24" loading="lazy" src="img/landing/c7e5353cc6.webp"/><div class="l88">3 · The face reacts: Great job!</div></div></div>
+<div class="l89"><span class="l90"><b class="l91" dir="ltr">A</b>Top left</span><span class="l90"><b class="l91" dir="ltr">B</b>Top right</span><span class="l90"><b class="l91" dir="ltr">C</b>Bottom left</span><span class="l90"><b class="l91" dir="ltr">D</b>Bottom right</span></div></div><div class="l35" id="device">
+<div class="l92">
+<div class="l93">
+<img alt="ShifraBot in Focus mode: the timer runs on the robot’s face" class="l24" loading="lazy" src="img/landing/ec4c74b9d7.webp"/>
+</div>
+<div class="l94">
+<h2 class="l95">Smaller than your phone.<br/><span class="l30">No notifications.</span></h2>
+<p class="l96">ShifraBot is a small device on the corner of your desk, made for one thing: practicing code every day. No distracting apps, no alerts, no endless scrolling.</p>
+<div class="l97"><span class="l98"><span>98 × 74 × 38 mm</span></span><span class="l98">3.5″ touch screen</span><span class="l98">Zero notifications</span></div>
+<div class="l99"><div class="l100"><span class="l101"></span><div><div class="l102">A daily habit</div><div class="l103">Focus mode runs on the robot’s own face and counts your day streak.</div></div></div><div class="l100"><span class="l101"></span><div><div class="l102">Works on its own</div><div class="l103">Take it away from the computer — the timer and quiz run by touch.</div></div></div><div class="l100"><span class="l101"></span><div><div class="l102">One purpose</div><div class="l103">No app store, no messages, no ads. Just you and the code.</div></div></div></div>
+</div>
+</div></div><div class="l35">
+<div class="l36">
+<h2 class="l104">Who is it for?</h2>
+<div class="l105">
+<div class="l106"><h3 class="l107">Students</h3><p class="l82">From never having written a line of code, to really understanding memory and pointers.</p></div>
+<div class="l106"><h3 class="l107">Teachers</h3><p class="l82">A ready course, automatic grading, and links that open any unit or exercise for the class.</p></div>
+<div class="l108"><h3 class="l107">Schools &amp; parents</h3><p class="l82">Hands-on learning you can touch, with results kids and parents can see on the desk.</p></div>
+<div class="l108"><h3 class="l107">Makers &amp; supporters</h3><p class="l82">A platform open to new parts and sensors — see add-ons below.</p></div>
+</div>
+</div></div><div class="l51" id="grow">
+<div class="l52">Built to grow</div>
+<h2 class="l37">Every new part = new bytes in memory</h2>
+<p class="l109">ShifraBot runs on an ESP32 with an open protocol. Any sensor or part you add shows up as a new field students read or write in C — bringing new lessons and missions with it.</p>
+<div class="l110"><div class="l111">A Swiss Army knife for anyone who wants to go deep into tech</div><div class="l112">One device, many fields: code, electronics, networks, radio and security.</div></div>
+<div class="l113">
+<div class="l114"><img alt="Back of the ShifraBot case with rails, antenna mount and desk stand" class="l115" loading="lazy" src="img/landing/ce1d9f8f9c.png"/></div>
+<div class="l116">
+<h3 class="l117">ShifraBot Rail: add-ons slide on and lock</h3>
+<p class="l118">Two rails on the back take accessories that slide on and lock with one screw — a desk stand, an antenna mount, and a backpack plate with 36 mounting points for anything you design.</p>
+<div class="l119"><div class="l120"><span class="l121"></span><span class="l78">3 SMA antenna ports: LoRa, CC1101 and nRF24</span></div><div class="l120"><span class="l121"></span><span class="l78">Room inside for batteries and radio modules</span></div><div class="l120"><span class="l121"></span><span class="l78">Open expansion headers for wires and sensors</span></div><div class="l120"><span class="l121"></span><span class="l78">Every part is 3D-printable and open to modify</span></div></div>
+</div>
+</div>
+<div class="l122">
+<div class="l123"><img alt="ShifraBot with three antennas and a waterfall on its screen" class="l124" loading="lazy" src="img/landing/46dd9c5879.webp"/></div>
+<div class="l94">
+<span class="l125">Concept · module in development</span>
+<h3 class="l126">ShifraBot as an SDR analyzer</h3>
+<p class="l118">Fit antennas to the SMA ports on the top edge and turn the screen into a live spectrum and waterfall. Students write the receive code in C, from arrays of samples to drawing the signal.</p>
+<div class="l119"><div class="l120"><span class="l121"></span><span class="l78">Three antennas on SMA ports: LoRa, CC1101 and nRF24</span></div><div class="l120"><span class="l121"></span><span class="l78">Spectrum and waterfall drawn on the robot’s own screen</span></div><div class="l120"><span class="l121"></span><span class="l78">The image is a 3D render of what the robot will show</span></div></div>
+</div>
+</div>
+<div class="l127">Available now</div>
+<div class="l128">
+<span class="l129">480×320 touch screen</span>
+<span class="l129">Touch screen: quiz answer boxes</span>
+<span class="l129">Battery reading</span>
+<span class="l129">Temperature reading</span>
+<span class="l129">WiFi + WebSocket</span>
+</div>
+<div class="l127">Add-on ideas (on the roadmap)</div>
+<div class="l130">
+<div class="l131"><img alt="" class="l132" loading="lazy" src="img/landing/cbcd8c6476.svg"/><div class="l133" dir="ltr">sensor.distance</div><h3 class="l134">Distance &amp; light sensors</h3><p class="l62">The robot "sees" who comes close and reacts — a lesson in if and loops.</p></div>
+<div class="l131"><img alt="" class="l132" loading="lazy" src="img/landing/5e32145e32.svg"/><div class="l133" dir="ltr">imu.tilt</div><h3 class="l134">Motion &amp; tilt sensor</h3><p class="l62">Tilt the robot and its eyes follow — negative numbers and int8_t you can feel.</p></div>
+<div class="l131"><img alt="" class="l132" loading="lazy" src="img/landing/cf8c469ffc.svg"/><div class="l133" dir="ltr">sdr.freq</div><h3 class="l134">SDR radio</h3><p class="l62">Receive and analyze radio signals — arrays, bits and signal processing in C.</p></div>
+<div class="l131"><img alt="" class="l132" loading="lazy" src="img/landing/d92ba30627.svg"/><div class="l133" dir="ltr">motor.speed</div><h3 class="l134">Motors &amp; servos</h3><p class="l62">A turning head or moving wheels — code leaves the screen and enters the world.</p></div>
+<div class="l131"><img alt="" class="l132" loading="lazy" src="img/landing/d0602233a8.svg"/><div class="l133" dir="ltr">audio.level</div><h3 class="l134">Sound: mic &amp; speaker</h3><p class="l62">The robot listens and answers — buffers and real-time timing.</p></div>
+<div class="l135"><img alt="" class="l132" loading="lazy" src="img/landing/6ee2c029a8.svg"/><h3 class="l61">And your idea</h3><p class="l62">The protocol is documented and open: add your part, and a lesson for it.</p></div>
+</div></div><div class="l136" id="opensource"><div class="l137">
+<div class="l138"><div class="l139">Open source</div><h2 class="l140">A project open to everyone</h2><p class="l118">ShifraBot is open source: learn from the code, print the case yourself, or build a new add-on and share it with the community.</p><div class="l119"><div class="l120"><span class="l121"></span><span class="l78">The app, lessons and exercises</span></div><div class="l120"><span class="l121"></span><span class="l78">The robot firmware for the ESP32</span></div><div class="l120"><span class="l121"></span><span class="l78">3D case files (STL and STEP) ready to print</span></div></div></div>
+<div class="l141"><div class="l142">☕</div><h3 class="l143">Support ShifraBot</h3><p class="l62">Your donation helps us keep building lessons and add-ons, and bring the robot to more schools and students.</p><a class="l144" href="https://buymeacoffee.com/" rel="noopener" target="_blank">☕ Support us on Buy Me a Coffee</a><a class="l145" href="https://github.com/OWNER/shifrabot" rel="noopener" target="_blank">Code on GitHub</a></div></div></div><div class="l146" id="start">
+<div class="l147">
+<div class="l148">
+<h2 class="l149">Start in a minute</h2>
+<p class="l150">1. Open the app in Chrome — no server, no install.</p>
+<p class="l150">2. Pick the virtual robot, or type your robot's address <span class="l151">shifrabot.local</span> and connect.</p>
+<p class="l152">3. Open unit one and write your first program.</p>
+</div>
+<div class="l148" id="teachers">
+<h2 class="l149">For teachers</h2>
+<p class="l150">An automatic grader compares output byte by byte and catches common mistakes.</p>
+<p class="l150">A separate, printable solutions file for the teacher.</p>
+<p class="l153">Direct links to open any part for the class:</p>
+<div class="l154">?unlock=1 · ?unit=for · ?ex=putnbr/00 · ?mission=radar · ?virtual=1</div>
+</div>
+</div></div><div class="l155">
+<h2 class="l156">Code doesn't stay on the screen. <span class="l16">It becomes a face.</span></h2>
+<p class="l157">Try ShifraBot now, or get in touch to pilot it at your school or support the project.</p>
+<div class="l158">
+<a class="l159" href="app/">Try it now</a>
+<a class="l160" href="https://buymeacoffee.com/" rel="noopener" target="_blank">☕ Support the project</a>
 
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="./">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="8" width="56" height="48" rx="14" fill="#131824" stroke="#3ee0e0" stroke-width="4"/><rect x="17" y="22" width="9" height="14" rx="4.5" fill="#3ee0e0"/><rect x="38" y="22" width="9" height="14" rx="4.5" fill="#3ee0e0"/><path d="M24 44 Q32 50 40 44" fill="none" stroke="#3ee0e0" stroke-width="4" stroke-linecap="round"/></svg>
-      ShifraBot
-    </a>
-    <nav>
-      <a href="#how" class="hide-sm">How it works</a>
-      <a href="#course" class="hide-sm">Course</a>
-      <a href="build.html">Build the robot</a>
-      <a href="https://github.com/OWNER/shifrabot">GitHub</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <div class="kicker">Learn C from zero</div>
-      <h1>Write into a robot's <em>memory</em>.<br>Watch it change its face.</h1>
-      <p class="lead">ShifraBot's face is one 23-byte <code>struct</code>. Every byte your C program writes shows up on the robot, so pointers, arrays and bits stop being abstract.</p>
-      <div class="btns">
-        <a class="btn btn-primary" href="https://app.shifrabot.com">&#9654; Try it online</a>
-        <a class="btn" href="build.html">Build the robot</a>
-        <a class="btn" href="downloads/ShifraBot_v{{VERSION}}.zip">Download the app</a>
-      </div>
-      <p class="note">The online version runs on a virtual robot, in your browser. Nothing to install, no account. Version {{VERSION}}.</p>
-    </div>
-
-    <div class="robot" aria-label="The ShifraBot face">
-      <svg viewBox="0 0 480 340" role="img">
-        <rect x="10" y="10" width="460" height="320" rx="40" fill="#0b0e14" stroke="#232b3d" stroke-width="4"/>
-        <rect x="36" y="36" width="408" height="268" rx="22" fill="#05070b"/>
-        <rect x="128" y="96" width="62" height="96" rx="31" fill="#3ee0e0"/>
-        <rect x="290" y="96" width="62" height="96" rx="31" fill="#3ee0e0"/>
-        <circle cx="168" cy="126" r="11" fill="#05070b"/>
-        <circle cx="330" cy="126" r="11" fill="#05070b"/>
-        <ellipse cx="104" cy="214" rx="26" ry="12" fill="#ff7eb6" opacity=".55"/>
-        <ellipse cx="376" cy="214" rx="26" ry="12" fill="#ff7eb6" opacity=".55"/>
-        <path d="M196 230 Q240 266 284 230" fill="none" stroke="#3ee0e0" stroke-width="10" stroke-linecap="round"/>
-        <text x="240" y="288" text-anchor="middle" fill="#ffd54f" font-family="monospace" font-size="20">face.mood = MOOD_HAPPY;</text>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="how">
-  <div class="wrap split">
-    <div>
-      <h2>The face is a struct</h2>
-      <p class="sub">Your program gets a pointer to the robot's memory. Change a field and the eyes move, the colour changes, a message scrolls by. The memory view shows every byte as it changes.</p>
-      <ul class="ticks">
-        <li>A real C toolchain in the browser: preprocessor, compiler, linker, <code>make</code> and a terminal</li>
-        <li>A virtual machine with 64 KB of memory, and a memory movie that steps through your program byte by byte</li>
-        <li><b>"gcc says"</b> under every error, so the real compiler's messages become familiar</li>
-        <li>Runs on the real robot over WiFi, or on the virtual robot without any hardware</li>
-      </ul>
-    </div>
-<pre class="code"><span class="k">#include</span> <span class="n">&lt;unistd.h&gt;</span>
-
-<span class="t">int</span> main(<span class="t">void</span>)
-{
-    face.mood      = MOOD_HAPPY;  <span class="c">// byte 16</span>
-    face.look_x    = <span class="n">-30</span>;         <span class="c">// look left</span>
-    face.eye_color = COLOR_PINK;  <span class="c">// byte 20</span>
-    write(<span class="n">1</span>, <span class="n">"Hi!\n"</span>, <span class="n">4</span>);
-    <span class="k">return</span> <span class="n">0</span>;
-}</pre>
-  </div>
-</section>
-
-<section class="block" id="course">
-  <div class="wrap">
-    <h2>A course from the first <code>write</code> to Makefiles</h2>
-    <p class="sub">Short cards with code you run on the robot, a "predict first" question, then guided practice.</p>
-    <div class="grid">
-      <div class="card"><div class="big">26</div><p>units: variables, loops, functions, arrays, strings, pointers, the heap, bits, memory safety, headers and Makefiles</p></div>
-      <div class="card"><div class="big">64</div><p>exercises with an automatic grader that tells you what went wrong</p></div>
-      <div class="card"><div class="big">10</div><p>missions, and <b>Build your own ShifraBot</b>: one file that grows into a real project</p></div>
-      <div class="card"><div class="big">140</div><p>quiz questions, a Focus timer and 84 cheatsheet cards on the robot itself, no computer needed</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap split">
-    <div>
-      <h2>Build your own robot</h2>
-      <p class="sub">A WT32-SC01 board (ESP32 with a 3.5" touch screen) in a 3D-printed head. The basic version needs no soldering and costs about 28–55 €.</p>
-      <div class="btns">
-        <a class="btn btn-primary" href="build.html">Assembly guide</a>
-        <a class="btn" href="build-ar.html">دليل التجميع بالعربية</a>
-      </div>
-    </div>
-    <div class="card">
-      <h3>Already have a ShifraBot?</h3>
-      <p>Download the app and open <code>app/index.html</code> in Chrome or Edge, straight from your disk. Type <code>shifrabot.local</code> and press <b>Connect</b>. The online version never connects to a robot.</p>
-      <div class="btns note"><a class="btn" href="downloads/ShifraBot_v{{VERSION}}.zip">Download the app</a></div>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>ShifraBot {{VERSION}} · open source, MIT license · © 2026 Mohammad Alghrawe</span>
-    <span><a href="build.html">Build</a> · <a href="build-ar.html">العربية</a> · <a href="https://github.com/OWNER/shifrabot">GitHub</a></span>
-  </div>
-</footer>
+</div></div><div class="l162">ShifraBot — Learn C by writing into a robot's memory · An open-source project</div></div></div></div>
 </body>
 </html>

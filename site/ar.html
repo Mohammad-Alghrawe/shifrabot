@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شيفرة بوت — تعلّم C بالكتابة في ذاكرة روبوت</title>
+<meta name="theme-color" content="#0B1020">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<div><div class="sc-host"><div class="l163" dir="rtl"><div class="l2">
+<div class="l3">
+<div class="l4"><span class="l5"></span><span class="l5"></span></div>
+<span class="l164">شيفرة بوت</span>
+<span class="l7">ShifraBot · v{{VERSION}}</span>
+</div>
+<div class="l8">
+<a class="l9" href="#how">كيف يعمل</a>
+<a class="l9" href="#inside">المحتوى</a>
+<a class="l9" href="#build">التجميع</a>
+<a class="l9" href="#grow">الإضافات</a>
+<a class="l9" href="#teachers">للمعلّمين</a>
+<a class="l9" href="#opensource">المصدر المفتوح</a>
+<a class="l10" href="https://buymeacoffee.com/" rel="noopener" target="_blank">☕ ادعمنا</a>
+<a class="l165" href="./">English</a>
+</div></div><div class="l12">
+<div class="l13">
+<div class="l14">روبوت تعليمي · لغة C · من الصفر</div>
+<h1 class="l166">تعلّم لغة C<br/>بالكتابة في <span class="l16">ذاكرة روبوت</span></h1>
+<div class="l17">سكّين سويسري لكل من يريد أن يتعمّق في التقنية</div>
+<p class="l18">شيفرة بوت روبوت صغير وجهُه هو ذاكرة برنامجك. كل سطر C تكتبه يغيّر بايتات حقيقية — وترى النتيجة فوراً على وجهه: كلمة، نظرة، مزاج، لون.</p>
+<div class="l19">
+<a class="l20" href="app/">جرّب الروبوت الافتراضي</a>
+<a class="l21" href="#teachers">للمعلّمين والمدارس</a>
+</div>
+<p class="l22">يعمل في Chrome مباشرة · بدون تثبيت · مع الروبوت أو بدونه</p>
+</div>
+<div class="l23">
+<div>
+<img alt="روبوت شيفرة بوت يعرض Hello, SHIFRA! على شاشته" class="l24" loading="lazy" src="img/landing/d5958f4ee5.webp"/>
+<div class="l25"><span>نموذج ثلاثي الأبعاد للعلبة الحقيقية · ShifraBot</span><span class="l26" dir="ltr">0x1000 · 23 bytes</span></div>
+</div>
+<div class="l27" dir="ltr">
+<div class="l28">hello.c</div>
+<div><span class="l29">#include</span> <span class="l30">"shifrabot.h"</span></div>
+<div><span class="l29">#include</span> <span class="l30">&lt;string.h&gt;</span></div>
+<div class="l31"></div>
+<div><span class="l32">int</span> main(<span class="l32">void</span>) {</div>
+<div>  strcpy(face.message, <span class="l30">"Hello, SHIFRA!"</span>);</div>
+<div>  face.look_x = <span class="l33">40</span>;  <span class="l34">// look right</span></div>
+<div><span class="l29">return</span> (<span class="l33">0</span>);</div>
+<div>}</div>
+</div>
+</div></div><div class="l35" id="how">
+<div class="l36">
+<h2 class="l167">كيف يعمل؟</h2>
+<p class="l38">وجه شيفرة بوت هو <span class="l26" dir="ltr">struct</span> من 23 بايت في الذاكرة. الطالب لا يتعلّم C من بعيد — بل يرى كل بايت يتغيّر.</p>
+<div class="l39">
+<div class="l40">
+<div class="l41">01 · اكتب</div>
+<h3 class="l42">كود C حقيقي</h3>
+<p class="l43">محرر، ملفات متعددة، وتيرمينال فيه cc وmake وvalgrind — مثل بيئة المحترفين.</p>
+</div>
+<div class="l40">
+<div class="l41">02 · شغّل</div>
+<h3 class="l42">شاهد الذاكرة</h3>
+<p class="l43">«فيلم الذاكرة» يمشي سطراً سطراً: المتغيّرات، المؤشّرات، الـ stack والـ heap.</p>
+</div>
+<div class="l40">
+<div class="l41">03 · شاهِد</div>
+<h3 class="l42">الروبوت يستجيب</h3>
+<p class="l43">البايتات تصل إلى الروبوت عبر WiFi، فيتغيّر وجهه. وحتى الخطأ يصبح درساً تراه بعينك.</p>
+</div>
+</div>
+</div></div><div class="l44">
+<div aria-hidden="true" class="l45">“</div>
+<div class="l168">علّمني فأنسى،</div>
+<div class="l169">أرِني فأتذكّر،</div>
+<div class="l170">دعني أفعل <span class="l30">فأفهم.</span></div>
+<div class="l49">مقولة صينية قديمة · تُنسب إلى شُنزي (Xunzi)</div>
+<div class="l171" dir="ltr">“Teach me and I forget; show me and I remember; let me do it and I understand.”</div>
+<div class="l50">وهذا بالضبط ما يفعله شيفرة بوت.</div></div><div class="l51" id="build">
+<div class="l52">تتعلّم وأنت تجمّع</div>
+<h2 class="l167">كل قطعة تركّبها… درس جديد</h2>
+<p class="l53">يبدأ التعلّم قبل أول سطر كود: يجمّع الطالب شيفرة بوت بيده، ومع كل طبقة يفهم كيف تعمل الأشياء من الداخل.</p><p class="build-guide"><a class="l21" href="build-ar.html">دليل التجميع خطوة بخطوة ←</a></p>
+<div class="l54">
+<div class="l55">
+<img alt="منظر مفكّك ثلاثي الأبعاد لطبقات شيفرة بوت" class="l56" loading="lazy" src="img/landing/45f70222f4.png"/>
+<div class="l57">من نموذج العلبة الحقيقي: الإطار · الشاشة واللوحة (ESP32) · الصفيحة الوسطى · العلبة الخلفية</div>
+</div>
+<div class="l58">
+<div class="l59"><div class="l60"><h3 class="l61">إلكترونيات</h3><p class="l62">اللوحة، الشريحة، الطاقة والتوصيلات — ماذا يجري داخل الجهاز.</p></div><div class="l60"><h3 class="l61">شبكات</h3><p class="l62">WiFi وعناوين وWebSocket — كيف يتكلّم الحاسوب مع الروبوت.</p></div><div class="l60"><h3 class="l61">برمجة C</h3><p class="l62">من أول write حتى مشروع بعدّة ملفات وMakefile.</p></div><div class="l60"><h3 class="l61">أمن سيبراني</h3><p class="l62">buffer overflow حقيقي يغيّر مزاج الروبوت — ثم كيف تمنعه.</p></div><div class="l60"><h3 class="l61">لينكس والتيرمينال</h3><p class="l62">cc وmake وvalgrind — أدوات المحترفين نفسها.</p></div><div class="l60"><h3 class="l61">الذاكرة والعتاد</h3><p class="l62">بايتات، عناوين، stack وheap — ترى كل شيء بعينك.</p></div></div>
+<p class="l63">…والكثير غيرها: أنظمة مدمجة، حسّاسات، معالجة إشارة، وتفكير هندسي.</p>
+</div>
+</div></div><div class="l35" id="benefits"><div class="l51">
+<div class="l52">ماذا يتعلّم الطالب؟</div>
+<h2 class="l37">الفوائد خطوة بخطوة: من أول سطر إلى مشروع كامل</h2>
+<p class="l64">كل مرحلة مبنية على التي قبلها. يبدأ الطالب بالبرمجيات ومشاكلها الحقيقية، ثم ينتقل للجهاز والاتصال، وينتهي بمشروع من تصميمه.</p><div class="l65"><span class="l66">أولاً: البرمجيات</span><span class="l67">فهم ما يحدث فعلاً داخل البرنامج</span></div><div class="l68"><div class="l69"><div class="l70"><span class="l71" dir="ltr">01</span><h3 class="l72">أساسيات لغة C</h3></div><p class="l62">متغيرات وأنواع وشروط وحلقات ودوال، وكل سطر يظهر أثره فوراً على وجه الروبوت.</p><div class="l73" dir="ltr">face.mood = 1;</div></div><div class="l69"><div class="l70"><span class="l71" dir="ltr">02</span><h3 class="l72">الكومبايلر</h3></div><p class="l62">كيف يتحول الكود إلى برنامج: compile وlink وmake، وقراءة رسائل الأخطاء والتحذيرات وإصلاحها.</p><div class="l73" dir="ltr">cc -Wall -Werror main.c</div></div><div class="l69"><div class="l70"><span class="l71" dir="ltr">03</span><h3 class="l72">الذاكرة</h3></div><p class="l62">بايتات وعناوين وpointers وstructs، ومشاكل حقيقية مثل تجاوز حدود المصفوفة والـ overflow.</p><div class="l73" dir="ltr">char message[16];</div></div><div class="l69"><div class="l70"><span class="l71" dir="ltr">04</span><h3 class="l72">التصحيح (Debugging)</h3></div><p class="l62">إيجاد الخطأ بطريقة منهجية بدل التخمين: عرض الذاكرة، والمصحّح الآلي يقارن الناتج بايت ببايت.</p><div class="l73" dir="ltr">0x1000 · 23 bytes</div></div></div><div class="l65"><span class="l66">ثانياً: الجهاز والاتصال</span><span class="l67">الكود يتحكّم بشيء حقيقي</span></div><div class="l68"><div class="l69"><div class="l70"><span class="l71" dir="ltr">05</span><h3 class="l72">الإلكترونيات</h3></div><p class="l62">لوحة ESP32 والشاشة واللمس والبطارية والحرارة: الكود يقرأ ويكتب على جهاز حقيقي.</p><div class="l73" dir="ltr">battery · temp · touch</div></div><div class="l69"><div class="l70"><span class="l71" dir="ltr">06</span><h3 class="l72">الشبكات</h3></div><p class="l62">WiFi وWebSocket وحزم البيانات وبروتوكول مفتوح بين التطبيق والروبوت.</p><div class="l73" dir="ltr">ws://shifrabot.local</div></div><div class="l69"><div class="l70"><span class="l71" dir="ltr">07</span><h3 class="l72">الراديو والأمن السيبراني</h3><span class="l74">مع الإضافات</span></div><p class="l62">إشارات وترددات وتحليل الطيف، ولماذا أخطاء الذاكرة ثغرات أمنية، وكيف نحمي البيانات.</p><div class="l73" dir="ltr">433.920 MHz</div></div></div><div class="l65"><span class="l66">ثالثاً: المشروع</span><span class="l67">كل ما تعلّمه في عمل واحد</span></div><div class="l68"><div class="l69"><div class="l70"><span class="l71" dir="ltr">08</span><h3 class="l72">مشروعك الخاص</h3></div><p class="l62">يجمّع الطالب الروبوت ويبرمجه ويضيف قطعته الخاصة، ثم يشاركها مع الآخرين كمشروع مفتوح.</p><div class="l73" dir="ltr">your_idea.c</div></div></div></div></div><div class="l51" id="inside">
+<h2 class="l167">ماذا يوجد في الداخل؟</h2>
+<p class="l38">مسار كامل من «ما هو البرنامج؟» حتى مشروع حقيقي بعدّة ملفات وMakefile.</p>
+<div class="l75">
+<div class="l76"><div class="l77">26</div><div class="l78">وحدة تعليمية</div></div>
+<div class="l76"><div class="l77">64</div><div class="l78">تمريناً بمصحّح آلي</div></div>
+<div class="l76"><div class="l77">10</div><div class="l78">مهمّات للروبوت</div></div>
+<div class="l76"><div class="l77">15</div><div class="l78">مرحلة «ابنِ شيفرة بوت الخاص بك»</div></div>
+<div class="l76"><div class="l77">140</div><div class="l78">سؤالاً على شاشة الروبوت</div></div>
+</div>
+<div class="l79">
+<div class="l80"><h3 class="l81">اختبار باللمس</h3><p class="l82">السؤال يظهر كاملاً على شاشة الروبوت، والإجابة بلمس واحد من أربعة مربعات كبيرة (A / B / C / D).</p></div>
+<div class="l80"><h3 class="l81">وضع التركيز</h3><p class="l82">مؤقّت Pomodoro يعمل على وجه الروبوت نفسه — خذه إلى مكتبك وادرس.</p></div>
+<div class="l80"><h3 class="l81">أخطاء تُفهَم</h3><p class="l82">رسائل بأسلوب gcc مع شرح بسيط: buffer overflow، تسريب ذاكرة، مؤشّر معلّق…</p></div>
+</div></div><div class="l83" id="quiz">
+<div class="l84">الاختبار على وجه الروبوت</div>
+<h2 class="l167">الروبوت يسأل… وأنت تجيب باللمس</h2>
+<p class="l85">السؤال كاملاً في أعلى الشاشة، وتحته أربعة مربعات كبيرة للإجابات: يكفي أن تلمس إجابتك. ترتيب الإجابات يتغيّر في كل مرة، والوجه يعود ليتفاعل: غمزة عند الإجابة الصحيحة، والجواب الصحيح وما يجب مراجعته عند الخطأ. 140 سؤالاً مستقلاً تغطّي الوحدات الـ 26 كلها، ويمكنك أن تأخذ الروبوت معك بعيداً عن الحاسوب.</p>
+<div class="l86"><div class="l87"><img alt="الروبوت يعرض سؤالاً كاملاً مع أربعة مربعات للإجابات" class="l24" loading="lazy" src="img/landing/d954600524.webp"/><div class="l88">1 · السؤال كاملاً و4 إجابات</div></div><div class="l87"><img alt="مربع الإجابة الصحيحة يصبح أخضر بعد اللمس" class="l24" loading="lazy" src="img/landing/57c11a2a14.webp"/><div class="l88">2 · المس مربعاً: الصحيح يصبح أخضر</div></div><div class="l87"><img alt="الروبوت يبتسم ويغمز ويقول Great job!" class="l24" loading="lazy" src="img/landing/c7e5353cc6.webp"/><div class="l88">3 · الوجه يتفاعل: Great job!</div></div></div>
+<div class="l89"><span class="l90"><b class="l91" dir="ltr">A</b>أعلى اليسار</span><span class="l90"><b class="l91" dir="ltr">B</b>أعلى اليمين</span><span class="l90"><b class="l91" dir="ltr">C</b>أسفل اليسار</span><span class="l90"><b class="l91" dir="ltr">D</b>أسفل اليمين</span></div></div><div class="l35" id="device">
+<div class="l92">
+<div class="l93">
+<img alt="شيفرة بوت في وضع التركيز: المؤقّت على وجه الروبوت" class="l24" loading="lazy" src="img/landing/ec4c74b9d7.webp"/>
+</div>
+<div class="l94">
+<h2 class="l172">أصغر من هاتفك.<br/><span class="l30">بلا إشعارات.</span></h2>
+<p class="l96">شيفرة بوت جهاز صغير على طرف المكتب، مخصّص لشيء واحد: أن تتعلّم البرمجة كل يوم. لا تطبيقات تشتّتك، لا تنبيهات، لا تمرير لا ينتهي.</p>
+<div class="l97"><span class="l98"><span dir="ltr">98 × 74 × 38</span> مم</span><span class="l98">شاشة لمس 3.5 إنش</span><span class="l98">بدون إشعارات</span></div>
+<div class="l99"><div class="l100"><span class="l101"></span><div><div class="l102">عادة يومية</div><div class="l103">وضع التركيز يعمل على وجه الروبوت نفسه، ويحسب أيام الاستمرار المتتالية.</div></div></div><div class="l100"><span class="l101"></span><div><div class="l102">يعمل وحده</div><div class="l103">خذه بعيداً عن الحاسوب — المؤقّت والاختبار يعملان باللمس.</div></div></div><div class="l100"><span class="l101"></span><div><div class="l102">هدف واحد</div><div class="l103">لا متجر تطبيقات، لا رسائل، لا إعلانات. أنت والكود فقط.</div></div></div></div>
+</div>
+</div></div><div class="l35">
+<div class="l36">
+<h2 class="l173">لمن شيفرة بوت؟</h2>
+<div class="l105">
+<div class="l106"><h3 class="l107">الطلاب</h3><p class="l82">من لم يكتب سطراً واحداً من قبل، حتى من يريد فهم الذاكرة والمؤشّرات بعمق.</p></div>
+<div class="l106"><h3 class="l107">المعلّمون</h3><p class="l82">كورس جاهز، تصحيح آلي، وروابط لفتح أي وحدة أو تمرين للصف مباشرة.</p></div>
+<div class="l108"><h3 class="l107">المدارس والأهل</h3><p class="l82">تعلّم ملموس يمكن لمسه، ونتيجة يراها الطفل والأهل على الطاولة.</p></div>
+<div class="l108"><h3 class="l107">الصنّاع والداعمون</h3><p class="l82">منصّة مفتوحة للتوسّع بقطع وحسّاسات جديدة — انظر الإضافات أدناه.</p></div>
+</div>
+</div></div><div class="l51" id="grow">
+<div class="l52">منصّة قابلة للتوسّع</div>
+<h2 class="l167">كل قطعة جديدة = بايتات جديدة في الذاكرة</h2>
+<p class="l109">قلب شيفرة بوت شريحة ESP32 وبروتوكول مفتوح. أي حسّاس أو قطعة تُضاف تظهر للطالب كحقل جديد يقرؤه أو يكتبه بلغة C — ومعها دروس ومهمّات جديدة.</p>
+<div class="l110"><div class="l111">سكّين سويسري لكل من يريد أن يتعمّق في التقنية</div><div class="l112">جهاز واحد ومجالات كثيرة: برمجة، إلكترونيات، شبكات، راديو، وأمن.</div></div>
+<div class="l113">
+<div class="l114"><img alt="ظهر علبة شيفرة بوت مع السكّة وحامل الهوائي وحامل المكتب" class="l115" loading="lazy" src="img/landing/ce1d9f8f9c.png"/></div>
+<div class="l116">
+<h3 class="l174">سكّة ShifraBot: الإضافات تنزلق وتُقفَل</h3>
+<p class="l118">على ظهر الجهاز سكّتان تنزلق عليهما الإضافات وتُقفَل ببرغي واحد — حامل مكتب، حامل هوائي، ولوح خلفي فيه 36 نقطة تثبيت لأي قطعة تصمّمها.</p>
+<div class="l119"><div class="l120"><span class="l121"></span><span class="l78">3 فتحات SMA للهوائيات: LoRa وCC1101 وnRF24</span></div><div class="l120"><span class="l121"></span><span class="l78">مساحة داخلية للبطاريات ووحدات الراديو</span></div><div class="l120"><span class="l121"></span><span class="l78">منافذ توسعة مكشوفة للأسلاك والحسّاسات</span></div><div class="l120"><span class="l121"></span><span class="l78">كل القطع قابلة للطباعة ثلاثية الأبعاد ومفتوحة للتعديل</span></div></div>
+</div>
+</div>
+<div class="l122">
+<div class="l123"><img alt="روبوت شيفرة بوت بثلاثة هوائيات وشاشته تعرض waterfall" class="l124" loading="lazy" src="img/landing/46dd9c5879.webp"/></div>
+<div class="l94">
+<span class="l125">تصوّر · وحدة قيد التطوير</span>
+<h3 class="l175">شيفرة بوت كمحلّل راديو (SDR)</h3>
+<p class="l118">ركّب الهوائيات على فتحات SMA في الحافة العلوية، وحوّل الشاشة إلى مخطّط طيف وwaterfall مباشر. والطالب هو من يكتب كود الاستقبال بلغة C، من مصفوفات العيّنات حتى رسم الإشارة.</p>
+<div class="l119"><div class="l120"><span class="l121"></span><span class="l78">ثلاثة هوائيات على فتحات SMA: LoRa وCC1101 وnRF24</span></div><div class="l120"><span class="l121"></span><span class="l78">طيف وwaterfall يُرسمان على شاشة الروبوت نفسها</span></div><div class="l120"><span class="l121"></span><span class="l78">الصورة نموذج ثلاثي الأبعاد لما سيعرضه الروبوت</span></div></div>
+</div>
+</div>
+<div class="l127">متوفّر الآن</div>
+<div class="l128">
+<span class="l129">شاشة لمس 480×320</span>
+<span class="l129">شاشة لمس: مربعات إجابات الاختبار</span>
+<span class="l129">قراءة البطارية</span>
+<span class="l129">قراءة الحرارة</span>
+<span class="l129">WiFi + WebSocket</span>
+</div>
+<div class="l127">أفكار للإضافة (على الطريق)</div>
+<div class="l130">
+<div class="l131"><img alt="" class="l132" loading="lazy" src="img/landing/cbcd8c6476.svg"/><div class="l176" dir="ltr">sensor.distance</div><h3 class="l134">حسّاسات المسافة والضوء</h3><p class="l62">الروبوت «يرى» من يقترب ويتفاعل — درس في if والحلقات.</p></div>
+<div class="l131"><img alt="" class="l132" loading="lazy" src="img/landing/5e32145e32.svg"/><div class="l176" dir="ltr">imu.tilt</div><h3 class="l134">حسّاس الحركة والميلان</h3><p class="l62">أمِل الروبوت فتنظر عيناه — أرقام سالبة وint8_t بشكل ملموس.</p></div>
+<div class="l131"><img alt="" class="l132" loading="lazy" src="img/landing/cf8c469ffc.svg"/><div class="l176" dir="ltr">sdr.freq</div><h3 class="l134">راديو SDR</h3><p class="l62">استقبال إشارات الراديو وتحليلها — مصفوفات، بتات، ومعالجة إشارة بلغة C.</p></div>
+<div class="l131"><img alt="" class="l132" loading="lazy" src="img/landing/d92ba30627.svg"/><div class="l176" dir="ltr">motor.speed</div><h3 class="l134">محرّكات وسيرفو</h3><p class="l62">رأس يلتفت أو عجلات تتحرّك — الكود يخرج من الشاشة إلى العالم.</p></div>
+<div class="l131"><img alt="" class="l132" loading="lazy" src="img/landing/d0602233a8.svg"/><div class="l176" dir="ltr">audio.level</div><h3 class="l134">صوت: ميكروفون وسمّاعة</h3><p class="l62">الروبوت يسمع ويردّ — buffers وتوقيت في الوقت الحقيقي.</p></div>
+<div class="l135"><img alt="" class="l132" loading="lazy" src="img/landing/6ee2c029a8.svg"/><h3 class="l61">وفكرتك أنت</h3><p class="l62">البروتوكول موثّق ومفتوح: أضِف قطعتك، وأضِف لها درساً.</p></div>
+</div></div><div class="l136" id="opensource"><div class="l137">
+<div class="l138"><div class="l139">مفتوح المصدر</div><h2 class="l140">مشروع مفتوح للجميع</h2><p class="l118">شيفرة بوت مشروع مفتوح المصدر: يمكنك أن تتعلّم من الكود، وتطبع العلبة بنفسك، أو تطوّر إضافة جديدة وتشاركها مع المجتمع.</p><div class="l119"><div class="l120"><span class="l121"></span><span class="l78">كود التطبيق والدروس والتمارين</span></div><div class="l120"><span class="l121"></span><span class="l78">برنامج الروبوت (Firmware) على ESP32</span></div><div class="l120"><span class="l121"></span><span class="l78">ملفات العلبة ثلاثية الأبعاد STL وSTEP للطباعة</span></div></div></div>
+<div class="l141"><div class="l142">☕</div><h3 class="l143">ادعم شيفرة بوت</h3><p class="l62">تبرّعك يساعدنا على مواصلة تطوير الدروس والإضافات، وإيصال الروبوت إلى مدارس وطلاب أكثر.</p><a class="l144" href="https://buymeacoffee.com/" rel="noopener" target="_blank">☕ ادعمنا على Buy Me a Coffee</a><a class="l145" href="https://github.com/OWNER/shifrabot" rel="noopener" target="_blank">الكود على GitHub</a></div></div></div><div class="l146" id="start">
+<div class="l147">
+<div class="l148">
+<h2 class="l149">ابدأ في دقيقة</h2>
+<p class="l150">1. افتح التطبيق في Chrome — لا خادم ولا تثبيت.</p>
+<p class="l150">2. اختر «الروبوت الافتراضي»، أو اكتب عنوان روبوتك <span class="l151" dir="ltr">shifrabot.local</span> واضغط اتصال.</p>
+<p class="l152">3. ابدأ الوحدة الأولى واكتب أول برنامج لك.</p>
+</div>
+<div class="l148" id="teachers">
+<h2 class="l149">للمعلّمين</h2>
+<p class="l150">مصحّح آلي يقارن الناتج بايتاً ببايت، ويكشف الأخطاء الشائعة.</p>
+<p class="l150">ملف حلول منفصل للمعلّم، قابل للطباعة.</p>
+<p class="l153">روابط مباشرة لفتح أي جزء للصف:</p>
+<div class="l154" dir="ltr">?unlock=1 · ?unit=for · ?ex=putnbr/00 · ?mission=radar · ?virtual=1</div>
+</div>
+</div></div><div class="l155">
+<h2 class="l177">الكود لا يبقى على الشاشة. <span class="l16">يصبح وجهاً.</span></h2>
+<p class="l157">جرّب شيفرة بوت الآن، أو تواصل معنا لتجربة في مدرستك أو لدعم المشروع.</p>
+<div class="l158">
+<a class="l159" href="app/">جرّب الآن</a>
+<a class="l160" href="https://buymeacoffee.com/" rel="noopener" target="_blank">☕ ادعم المشروع</a>
+
+</div></div><div class="l162">شيفرة بوت · ShifraBot — تعلّم C بالكتابة في ذاكرة روبوت · مشروع مفتوح المصدر</div></div></div></div>
+</body>
+</html>

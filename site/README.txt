@@ -1,8 +1,10 @@
 site/ = the website around the app (published at the root of the site)
 
-The landing page and the build pages:
-  index.html  style.css  favicon.svg
-  build.html  build-ar.html  build.css
+The landing page (English + Arabic) and the build pages:
+  index.html  ar.html  landing.css  fonts/  img/landing/   landing page, from the design export
+                                                           (made with a converter: no JavaScript,
+                                                           no inline styles, one class per style)
+  build.html  build-ar.html  build.css  style.css  favicon.svg   build pages
   img/        (later: img/build/01-parts.jpg ... when the photos are ready)
 
 Rules (the CSP enforces them):
