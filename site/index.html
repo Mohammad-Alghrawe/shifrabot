@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShifraBot · learn C by writing into a robot's memory</title>
+<meta name="description" content="ShifraBot teaches C from zero: a browser app with a real C compiler and a 26-unit course, and a small robot whose face is a 23-byte struct.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="8" width="56" height="48" rx="14" fill="#131824" stroke="#3ee0e0" stroke-width="4"/><rect x="17" y="22" width="9" height="14" rx="4.5" fill="#3ee0e0"/><rect x="38" y="22" width="9" height="14" rx="4.5" fill="#3ee0e0"/><path d="M24 44 Q32 50 40 44" fill="none" stroke="#3ee0e0" stroke-width="4" stroke-linecap="round"/></svg>
+      ShifraBot
+    </a>
+    <nav>
+      <a href="#how" class="hide-sm">How it works</a>
+      <a href="#course" class="hide-sm">Course</a>
+      <a href="build.html">Build the robot</a>
+      <a href="https://github.com/OWNER/shifrabot">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Learn C from zero</div>
+      <h1>Write into a robot's <em>memory</em>.<br>Watch it change its face.</h1>
+      <p class="lead">ShifraBot's face is one 23-byte <code>struct</code>. Every byte your C program writes shows up on the robot, so pointers, arrays and bits stop being abstract.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://app.shifrabot.com">&#9654; Try it online</a>
+        <a class="btn" href="build.html">Build the robot</a>
+        <a class="btn" href="downloads/ShifraBot_v{{VERSION}}.zip">Download the app</a>
+      </div>
+      <p class="note">The online version runs on a virtual robot, in your browser. Nothing to install, no account. Version {{VERSION}}.</p>
+    </div>
+
+    <div class="robot" aria-label="The ShifraBot face">
+      <svg viewBox="0 0 480 340" role="img">
+        <rect x="10" y="10" width="460" height="320" rx="40" fill="#0b0e14" stroke="#232b3d" stroke-width="4"/>
+        <rect x="36" y="36" width="408" height="268" rx="22" fill="#05070b"/>
+        <rect x="128" y="96" width="62" height="96" rx="31" fill="#3ee0e0"/>
+        <rect x="290" y="96" width="62" height="96" rx="31" fill="#3ee0e0"/>
+        <circle cx="168" cy="126" r="11" fill="#05070b"/>
+        <circle cx="330" cy="126" r="11" fill="#05070b"/>
+        <ellipse cx="104" cy="214" rx="26" ry="12" fill="#ff7eb6" opacity=".55"/>
+        <ellipse cx="376" cy="214" rx="26" ry="12" fill="#ff7eb6" opacity=".55"/>
+        <path d="M196 230 Q240 266 284 230" fill="none" stroke="#3ee0e0" stroke-width="10" stroke-linecap="round"/>
+        <text x="240" y="288" text-anchor="middle" fill="#ffd54f" font-family="monospace" font-size="20">face.mood = MOOD_HAPPY;</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap split">
+    <div>
+      <h2>The face is a struct</h2>
+      <p class="sub">Your program gets a pointer to the robot's memory. Change a field and the eyes move, the colour changes, a message scrolls by. The memory view shows every byte as it changes.</p>
+      <ul class="ticks">
+        <li>A real C toolchain in the browser: preprocessor, compiler, linker, <code>make</code> and a terminal</li>
+        <li>A virtual machine with 64 KB of memory, and a memory movie that steps through your program byte by byte</li>
+        <li><b>"gcc says"</b> under every error, so the real compiler's messages become familiar</li>
+        <li>Runs on the real robot over WiFi, or on the virtual robot without any hardware</li>
+      </ul>
+    </div>
+<pre class="code"><span class="k">#include</span> <span class="n">&lt;unistd.h&gt;</span>
+
+<span class="t">int</span> main(<span class="t">void</span>)
+{
+    face.mood      = MOOD_HAPPY;  <span class="c">// byte 16</span>
+    face.look_x    = <span class="n">-30</span>;         <span class="c">// look left</span>
+    face.eye_color = COLOR_PINK;  <span class="c">// byte 20</span>
+    write(<span class="n">1</span>, <span class="n">"Hi!\n"</span>, <span class="n">4</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</pre>
+  </div>
+</section>
+
+<section class="block" id="course">
+  <div class="wrap">
+    <h2>A course from the first <code>write</code> to Makefiles</h2>
+    <p class="sub">Short cards with code you run on the robot, a "predict first" question, then guided practice.</p>
+    <div class="grid">
+      <div class="card"><div class="big">26</div><p>units: variables, loops, functions, arrays, strings, pointers, the heap, bits, memory safety, headers and Makefiles</p></div>
+      <div class="card"><div class="big">64</div><p>exercises with an automatic grader that tells you what went wrong</p></div>
+      <div class="card"><div class="big">10</div><p>missions, and <b>Build your own ShifraBot</b>: one file that grows into a real project</p></div>
+      <div class="card"><div class="big">140</div><p>quiz questions, a Focus timer and 84 cheatsheet cards on the robot itself, no computer needed</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap split">
+    <div>
+      <h2>Build your own robot</h2>
+      <p class="sub">A WT32-SC01 board (ESP32 with a 3.5" touch screen) in a 3D-printed head. The basic version needs no soldering and costs about 28–55 €.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="build.html">Assembly guide</a>
+        <a class="btn" href="build-ar.html">دليل التجميع بالعربية</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Already have a ShifraBot?</h3>
+      <p>Download the app and open <code>app/index.html</code> in Chrome or Edge, straight from your disk. Type <code>shifrabot.local</code> and press <b>Connect</b>. The online version never connects to a robot.</p>
+      <div class="btns note"><a class="btn" href="downloads/ShifraBot_v{{VERSION}}.zip">Download the app</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ShifraBot {{VERSION}} · open source, MIT license · © 2026 Mohammad Alghrawe</span>
+    <span><a href="build.html">Build</a> · <a href="build-ar.html">العربية</a> · <a href="https://github.com/OWNER/shifrabot">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your ShifraBot · assembly guide</title>
+<meta name="description" content="Build a ShifraBot: parts, budget, power options and 9 steps from a 3D-printed case to a robot that runs your C code.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="build.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="8" width="56" height="48" rx="14" fill="#131824" stroke="#3ee0e0" stroke-width="4"/><rect x="17" y="22" width="9" height="14" rx="4.5" fill="#3ee0e0"/><rect x="38" y="22" width="9" height="14" rx="4.5" fill="#3ee0e0"/><path d="M24 44 Q32 50 40 44" fill="none" stroke="#3ee0e0" stroke-width="4" stroke-linecap="round"/></svg>
+      ShifraBot
+    </a>
+    <nav>
+      <a href="https://app.shifrabot.com" class="hide-sm">Try it online</a>
+      <a href="https://github.com/OWNER/shifrabot">GitHub</a>
+      <a href="build-ar.html" class="lang" lang="ar">العربية</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap page-head">
+  <div class="kicker">Firmware v{{VERSION}}</div>
+  <h1>Build your ShifraBot</h1>
+  <p class="lead">A WT32-SC01 board in a 3D-printed head. The basic build needs no soldering: print the case, upload the firmware, put the board in, close it.</p>
+  <ul class="toc">
+    <li><a href="#parts">Parts</a></li>
+    <li><a href="#budget">Budget</a></li>
+    <li><a href="#power">Power and add-ons</a></li>
+    <li><a href="#steps">Assembly: 9 steps</a></li>
+    <li><a href="#files">Files</a></li>
+    <li><a href="#help">Troubleshooting</a></li>
+  </ul>
+</div>
+
+<section class="block" id="parts">
+  <div class="wrap">
+    <h2>Parts</h2>
+    <p class="sub">Two ways to build it. Start with the basic one: you can add a battery later.</p>
+    <div class="two">
+      <div class="card path">
+        <span class="tag">BASIC · no soldering</span>
+        <h3>Powered over USB-C</h3>
+        <ul class="ticks">
+          <li><b>WT32-SC01</b> board (ESP32, 3.5" 480×320 touch screen)</li>
+          <li>The printed case, in PLA</li>
+          <li>A few small screws (see <a href="https://github.com/OWNER/shifrabot/tree/main/hardware">hardware</a>)</li>
+          <li>A USB-C <b>data</b> cable</li>
+          <li>Power: a computer, a 5 V / 1 A charger or a power bank</li>
+        </ul>
+      </div>
+      <div class="card path adv">
+        <span class="tag">ADVANCED · soldering required</span>
+        <h3>Battery and sensors</h3>
+        <ul class="ticks">
+          <li>Everything from the basic build</li>
+          <li>A <b>protected</b> 3.7 V LiPo battery</li>
+          <li>A charge + boost module with a 5 V / 2 A output</li>
+          <li>A power switch and wires</li>
+          <li>Optional: a 3.3 V sensor, best on I2C</li>
+          <li>A soldering iron</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tip">The WT32-SC01 <b>Plus</b> is bigger (92×60 mm) and the case has not been tested with it yet. The firmware supports it (see step 5).</p>
+  </div>
+</section>
+
+<section class="block" id="budget">
+  <div class="wrap">
+    <h2>Budget</h2>
+    <p class="sub">Approximate prices, December 2026. They depend a lot on the shop.</p>
+    <div class="two">
+      <div class="table-wrap">
+        <table>
+          <tr><th>Basic</th><th>Price</th></tr>
+          <tr><td>WT32-SC01 board</td><td class="num">25–45 €</td></tr>
+          <tr><td>PLA for the case</td><td class="num">2–3 €</td></tr>
+          <tr><td>Screws</td><td class="num">≈ 1 €</td></tr>
+          <tr><td>USB-C cable</td><td class="num">0–6 €</td></tr>
+          <tr class="total"><td>Total</td><td class="num">≈ 28–55 €</td></tr>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Advanced, on top</th><th>Price</th></tr>
+          <tr><td>LiPo battery</td><td class="num">6–12 €</td></tr>
+          <tr><td>Charge + boost module</td><td class="num">2–6 €</td></tr>
+          <tr><td>Switch and wires</td><td class="num">2–4 €</td></tr>
+          <tr><td>Sensor</td><td class="num">3–8 €</td></tr>
+          <tr><td>Soldering iron</td><td class="num">0–35 €</td></tr>
+          <tr class="total"><td>Extra</td><td class="num">≈ 13–65 €</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="power">
+  <div class="wrap">
+    <h2>Power and add-ons</h2>
+    <p class="sub">The basic build runs from the USB-C port, without a battery.</p>
+    <div class="two">
+      <div class="card">
+        <h3>Battery (advanced)</h3>
+        <p>Protected 3.7 V LiPo → charge + boost module (5 V, 2 A) → switch → the <b>5V</b> and <b>GND</b> pads of the board.</p>
+      </div>
+      <div class="card">
+        <h3>Sensors (advanced)</h3>
+        <p class="pins">3.3 V sensors only. The easiest is I2C on the touch bus: <b>SDA 18</b>, <b>SCL 19</b> (the touch chip uses address <code>0x38</code>). Never use the display and touch pins: <code>13</code> <code>14</code> <code>15</code> <code>21</code> <code>22</code> <code>23</code> <code>39</code>, and use 18/19 only as the shared I2C bus.</p>
+      </div>
+    </div>
+    <div class="warn">
+      <b>Before you solder</b>
+      <ul>
+        <li>Never connect the battery directly to the board: always through the charge + boost module.</li>
+        <li>Never use two 5 V sources at the same time.</li>
+        <li>Switch the battery off before you upload the firmware over USB.</li>
+      </ul>
+    </div>
+    <p class="tip">Battery and sensor support in the firmware is not ready yet: <code>read_battery()</code> and <code>read_temp()</code> work on the virtual robot only for now. A deeper back cover for the battery is planned.</p>
+  </div>
+</section>
+
+<section class="block" id="steps">
+  <div class="wrap">
+    <h2>Assembly: 9 steps</h2>
+    <p class="sub">The basic build. Upload the firmware before you close the case: it is easier to fix things with the board out.</p>
+    <ol class="steps">
+      <li>
+        <h3>Print the case</h3>
+        <p>Download the STL files from <a href="https://github.com/OWNER/shifrabot/tree/main/hardware">hardware</a>. PLA, 0.2 mm layers, 15–20 % infill.</p>
+      </li>
+      <li>
+        <h3>Install the Arduino IDE and the ESP32 boards</h3>
+        <p>Install <a href="https://www.arduino.cc/en/software">Arduino IDE 2</a>. In <i>Boards Manager</i>, install <b>esp32</b> by Espressif Systems.</p>
+      </li>
+      <li>
+        <h3>Install two libraries</h3>
+        <p>In <i>Library Manager</i>: <b>LovyanGFX</b>, and <b>WebSockets</b> by Markus Sattler.</p>
+      </li>
+      <li>
+        <h3>Get the firmware</h3>
+        <p>Download the <a href="https://github.com/OWNER/shifrabot/releases/latest">latest release</a> and copy the whole <code>firmware/ShifraBot</code> folder: it has 11 files that open as tabs. Open <code>ShifraBot.ino</code>.</p>
+        <p>Optional: put your WiFi in a <code>wifi_secrets.h</code> next to it, with <code>#define WIFI_SSID "…"</code> and <code>#define WIFI_PASS "…"</code>.</p>
+      </li>
+      <li>
+        <h3>Upload</h3>
+        <p>Connect the board with the USB-C cable. Board <b>ESP32 Dev Module</b>, choose its port, press <b>Upload</b>. The splash screen shows <code>v{{VERSION}}</code>.</p>
+        <p>WT32-SC01 Plus: board <b>ESP32S3 Dev Module</b>, and <code>#define BOARD_WT32_SC01_PLUS</code> at the top of <code>ShifraBot.ino</code>.</p>
+      </li>
+      <li>
+        <h3>Connect it to your WiFi</h3>
+        <p>Tap a cheek 3 times → <b>Settings</b> → <b>WiFi</b> → <b>Networks</b>. Without WiFi the robot opens its own network <code>ShifraBot-xxxx</code>, password <code>shifrabot</code>.</p>
+      </li>
+      <li>
+        <h3>Put the board in the front</h3>
+        <p>Screen first, with the USB-C port at the opening of the case. Don't press on the glass.</p>
+      </li>
+      <li>
+        <h3>Close the case</h3>
+        <p>Put the back on and tighten the screws gently: PLA cracks if you force them.</p>
+      </li>
+      <li>
+        <h3>Connect the app</h3>
+        <p>Download the app, open <code>app/index.html</code> in Chrome or Edge, type <code>shifrabot.local</code> and press <b>Connect</b>. Run an example: the face on the robot changes.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="files">
+  <div class="wrap">
+    <h2>Files</h2>
+    <p class="sub">Everything is open source, under the MIT license.</p>
+    <div class="grid">
+      <a class="card" href="https://github.com/OWNER/shifrabot/tree/main/hardware"><h3>Case</h3><p>STL files, with a 3D preview on GitHub</p></a>
+      <a class="card" href="https://github.com/OWNER/shifrabot/tree/main/firmware"><h3>Firmware</h3><p>The Arduino sketch and its documentation</p></a>
+      <a class="card" href="https://github.com/OWNER/shifrabot/releases/latest"><h3>App + firmware</h3><p>The latest release, as one zip</p></a>
+      <a class="card" href="https://github.com/OWNER/shifrabot"><h3>Repository</h3><p>Source code, tests and docs</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="help">
+  <div class="wrap">
+    <h2>Troubleshooting</h2>
+    <dl class="faq">
+      <dt>The Arduino IDE doesn't show a port</dt>
+      <dd>Try another cable: many USB-C cables only charge. On Windows you may need the USB driver of the board's USB chip (CP210x or CH340).</dd>
+      <dt>The upload fails</dt>
+      <dd>Check the board (ESP32 Dev Module) and the port, close other programs that use the port, and try again. Switch the battery off if you have one.</dd>
+      <dt>The IDE says the sketch is too big</dt>
+      <dd><i>Tools → Partition Scheme → Huge APP (3MB No OTA/1MB SPIFFS)</i>.</dd>
+      <dt>The app doesn't find <code>shifrabot.local</code></dt>
+      <dd>Type the robot's IP address instead: it shows it in Settings → WiFi. The computer and the robot must be on the same network.</dd>
+      <dt>The online version can't connect to my robot</dt>
+      <dd>That's on purpose: the online version only runs the virtual robot. Download the app and open it from your disk.</dd>
+      <dt>My robot has an older firmware</dt>
+      <dd>Firmware before 1.0 is called <code>shifra.local</code>. Update the firmware, or type <code>shifra.local</code> in the app.</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ShifraBot {{VERSION}} · MIT license · © 2026 Mohammad Alghrawe</span>
+    <span><a href="./">Home</a> · <a href="build-ar.html">العربية</a> · <a href="https://github.com/OWNER/shifrabot">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

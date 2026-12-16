@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اصنع شيفرة بوت · دليل التجميع</title>
+<meta name="description" content="اصنع روبوت شيفرة بوت: القطع والتكلفة وخيارات الطاقة و9 خطوات من طباعة الهيكل حتى روبوت يشغّل برامجك بلغة C.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="build.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="8" width="56" height="48" rx="14" fill="#131824" stroke="#3ee0e0" stroke-width="4"/><rect x="17" y="22" width="9" height="14" rx="4.5" fill="#3ee0e0"/><rect x="38" y="22" width="9" height="14" rx="4.5" fill="#3ee0e0"/><path d="M24 44 Q32 50 40 44" fill="none" stroke="#3ee0e0" stroke-width="4" stroke-linecap="round"/></svg>
+      شيفرة بوت
+    </a>
+    <nav>
+      <a href="https://app.shifrabot.com" class="hide-sm">جرّبه على الإنترنت</a>
+      <a href="https://github.com/OWNER/shifrabot">GitHub</a>
+      <a href="build.html" class="lang" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap page-head">
+  <div class="kicker">الفيرموير <span class="ltr">v{{VERSION}}</span></div>
+  <h1>اصنع شيفرة بوت بنفسك</h1>
+  <p class="lead">لوحة WT32-SC01 داخل رأس مطبوع بطابعة ثلاثية الأبعاد. التجميع الأساسي لا يحتاج إلى لحام: اطبع الهيكل، وارفع الفيرموير، وضع اللوحة، ثم أغلق الهيكل.</p>
+  <ul class="toc">
+    <li><a href="#parts">القطع</a></li>
+    <li><a href="#budget">التكلفة</a></li>
+    <li><a href="#power">الطاقة والإضافات</a></li>
+    <li><a href="#steps">التجميع: 9 خطوات</a></li>
+    <li><a href="#files">الملفات</a></li>
+    <li><a href="#help">حل المشكلات</a></li>
+  </ul>
+</div>
+
+<section class="block" id="parts">
+  <div class="wrap">
+    <h2>القطع</h2>
+    <p class="sub">هناك طريقتان للتجميع. ابدأ بالطريقة الأساسية، ويمكنك إضافة بطارية لاحقاً.</p>
+    <div class="two">
+      <div class="card path">
+        <span class="tag">أساسي · بدون لحام</span>
+        <h3>طاقة عبر USB-C</h3>
+        <ul class="ticks">
+          <li>لوحة <b class="ltr">WT32-SC01</b> (ESP32 مع شاشة لمس 3.5 إنش، 480×320)</li>
+          <li>الهيكل المطبوع من PLA</li>
+          <li>بضعة براغٍ صغيرة (انظر <a href="https://github.com/OWNER/shifrabot/tree/main/hardware">hardware</a>)</li>
+          <li>كابل USB-C <b>لنقل البيانات</b></li>
+          <li>مصدر طاقة: حاسوب، أو شاحن 5V / 1A، أو باور بانك</li>
+        </ul>
+      </div>
+      <div class="card path adv">
+        <span class="tag">متقدّم · اللحام ضروري</span>
+        <h3>بطارية وحسّاسات</h3>
+        <ul class="ticks">
+          <li>كل قطع التجميع الأساسي</li>
+          <li>بطارية LiPo بجهد 3.7V <b>مع دارة حماية</b></li>
+          <li>وحدة شحن ورفع جهد بخرج 5V / 2A</li>
+          <li>مفتاح تشغيل وأسلاك</li>
+          <li>اختياري: حسّاس يعمل على 3.3V، ويُفضّل أن يكون I2C</li>
+          <li>كاوية لحام</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tip">لوحة WT32-SC01 <b>Plus</b> أكبر حجماً (92×60 مم)، ولم يُجرَّب الهيكل معها بعد. الفيرموير يدعمها (انظر الخطوة 5).</p>
+  </div>
+</section>
+
+<section class="block" id="budget">
+  <div class="wrap">
+    <h2>التكلفة</h2>
+    <p class="sub">أسعار تقريبية في ديسمبر 2026، وتختلف كثيراً من متجر لآخر.</p>
+    <div class="two">
+      <div class="table-wrap">
+        <table>
+          <tr><th>الأساسي</th><th>السعر</th></tr>
+          <tr><td>لوحة WT32-SC01</td><td class="num">25–45 €</td></tr>
+          <tr><td>PLA للهيكل</td><td class="num">2–3 €</td></tr>
+          <tr><td>براغٍ</td><td class="num">≈ 1 €</td></tr>
+          <tr><td>كابل USB-C</td><td class="num">0–6 €</td></tr>
+          <tr class="total"><td>المجموع</td><td class="num">≈ 28–55 €</td></tr>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>إضافات المتقدّم</th><th>السعر</th></tr>
+          <tr><td>بطارية LiPo</td><td class="num">6–12 €</td></tr>
+          <tr><td>وحدة الشحن ورفع الجهد</td><td class="num">2–6 €</td></tr>
+          <tr><td>مفتاح وأسلاك</td><td class="num">2–4 €</td></tr>
+          <tr><td>حسّاس</td><td class="num">3–8 €</td></tr>
+          <tr><td>كاوية لحام</td><td class="num">0–35 €</td></tr>
+          <tr class="total"><td>زيادة</td><td class="num">≈ 13–65 €</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="power">
+  <div class="wrap">
+    <h2>الطاقة والإضافات</h2>
+    <p class="sub">التجميع الأساسي يعمل من منفذ USB-C دون بطارية.</p>
+    <div class="two">
+      <div class="card">
+        <h3>البطارية (متقدّم)</h3>
+        <p>بطارية LiPo محمية 3.7V ← وحدة شحن ورفع جهد (5V، 2A) ← مفتاح ← نقطتا <b>5V</b> و<b>GND</b> في اللوحة.</p>
+      </div>
+      <div class="card">
+        <h3>الحسّاسات (متقدّم)</h3>
+        <p class="pins">حسّاسات 3.3V فقط. الأسهل هو I2C على خط اللمس: <b>SDA 18</b> و<b>SCL 19</b> (شريحة اللمس على العنوان <code>0x38</code>). لا تستخدم أبداً منافذ الشاشة واللمس: <code>13</code> <code>14</code> <code>15</code> <code>21</code> <code>22</code> <code>23</code> <code>39</code>، واستخدم 18 و19 فقط كخط I2C مشترك.</p>
+      </div>
+    </div>
+    <div class="warn">
+      <b>قبل أن تبدأ اللحام</b>
+      <ul>
+        <li>لا توصل البطارية باللوحة مباشرة أبداً، بل دائماً عبر وحدة الشحن ورفع الجهد.</li>
+        <li>لا تستخدم مصدرَي 5V في الوقت نفسه.</li>
+        <li>أطفئ البطارية قبل رفع الفيرموير عبر USB.</li>
+      </ul>
+    </div>
+    <p class="tip">دعم البطارية والحسّاسات في الفيرموير غير جاهز بعد: الدالتان <code>read_battery()</code> و<code>read_temp()</code> تعملان حالياً في الروبوت الافتراضي فقط. ونخطط لغطاء خلفي أعمق يتّسع للبطارية.</p>
+  </div>
+</section>
+
+<section class="block" id="steps">
+  <div class="wrap">
+    <h2>التجميع: 9 خطوات</h2>
+    <p class="sub">التجميع الأساسي. ارفع الفيرموير قبل إغلاق الهيكل، فإصلاح الأخطاء أسهل واللوحة خارجه.</p>
+    <ol class="steps">
+      <li>
+        <h3>اطبع الهيكل</h3>
+        <p>حمّل ملفات STL من <a href="https://github.com/OWNER/shifrabot/tree/main/hardware">hardware</a>. استخدم PLA، وطبقات 0.2 مم، وتعبئة 15–20 %.</p>
+      </li>
+      <li>
+        <h3>ثبّت Arduino IDE ولوحات ESP32</h3>
+        <p>ثبّت <a href="https://www.arduino.cc/en/software">Arduino IDE 2</a>. ومن <i>Boards Manager</i> ثبّت <b>esp32</b> من Espressif Systems.</p>
+      </li>
+      <li>
+        <h3>ثبّت مكتبتين</h3>
+        <p>من <i>Library Manager</i>: <b>LovyanGFX</b>، و<b>WebSockets</b> من Markus Sattler.</p>
+      </li>
+      <li>
+        <h3>حمّل الفيرموير</h3>
+        <p>حمّل <a href="https://github.com/OWNER/shifrabot/releases/latest">آخر إصدار</a> وانسخ مجلد <code>firmware/ShifraBot</code> كاملاً، ففيه 11 ملفاً تُفتح كتبويبات. ثم افتح <code>ShifraBot.ino</code>.</p>
+        <p>اختياري: ضع بيانات شبكتك في ملف <code>wifi_secrets.h</code> بجانبه، وفيه <code class="ltr">#define WIFI_SSID "…"</code> و<code class="ltr">#define WIFI_PASS "…"</code>.</p>
+      </li>
+      <li>
+        <h3>ارفع الفيرموير</h3>
+        <p>وصّل اللوحة بكابل USB-C. اختر اللوحة <b>ESP32 Dev Module</b> ومنفذها، ثم اضغط <b>Upload</b>. تظهر <code class="ltr">v{{VERSION}}</code> على شاشة البداية.</p>
+        <p>لوحة WT32-SC01 Plus: اختر <b>ESP32S3 Dev Module</b>، واكتب <code class="ltr">#define BOARD_WT32_SC01_PLUS</code> في أعلى <code>ShifraBot.ino</code>.</p>
+      </li>
+      <li>
+        <h3>صِله بشبكة WiFi</h3>
+        <p>انقر على أحد الخدّين 3 مرات ← <b>Settings</b> ← <b>WiFi</b> ← <b>Networks</b>. وإن لم يجد شبكة، يفتح الروبوت شبكته الخاصة <code class="ltr">ShifraBot-xxxx</code> بكلمة السر <code>shifrabot</code>.</p>
+      </li>
+      <li>
+        <h3>ضع اللوحة في الواجهة</h3>
+        <p>الشاشة أولاً، ومنفذ USB-C أمام فتحة الهيكل. لا تضغط على الزجاج.</p>
+      </li>
+      <li>
+        <h3>أغلق الهيكل</h3>
+        <p>ركّب الغطاء الخلفي وشدّ البراغي برفق، فمادة PLA تتشقق إذا أُجبرت.</p>
+      </li>
+      <li>
+        <h3>صِل التطبيق</h3>
+        <p>حمّل التطبيق، وافتح <code>app/index.html</code> في Chrome أو Edge، واكتب <code>shifrabot.local</code> ثم اضغط <b>Connect</b>. شغّل مثالاً وسيتغيّر وجه الروبوت.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="files">
+  <div class="wrap">
+    <h2>الملفات</h2>
+    <p class="sub">كل شيء مفتوح المصدر برخصة MIT.</p>
+    <div class="grid">
+      <a class="card" href="https://github.com/OWNER/shifrabot/tree/main/hardware"><h3>الهيكل</h3><p>ملفات STL مع معاينة ثلاثية الأبعاد على GitHub</p></a>
+      <a class="card" href="https://github.com/OWNER/shifrabot/tree/main/firmware"><h3>الفيرموير</h3><p>برنامج Arduino وتوثيقه</p></a>
+      <a class="card" href="https://github.com/OWNER/shifrabot/releases/latest"><h3>التطبيق والفيرموير</h3><p>آخر إصدار في ملف zip واحد</p></a>
+      <a class="card" href="https://github.com/OWNER/shifrabot"><h3>المستودع</h3><p>الشيفرة المصدرية والاختبارات والتوثيق</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="help">
+  <div class="wrap">
+    <h2>حل المشكلات</h2>
+    <dl class="faq">
+      <dt>لا يظهر أي منفذ في Arduino IDE</dt>
+      <dd>جرّب كابلاً آخر، فكثير من كابلات USB-C للشحن فقط. وقد تحتاج في ويندوز إلى تعريف شريحة USB في اللوحة (CP210x أو CH340).</dd>
+      <dt>فشل رفع الفيرموير</dt>
+      <dd>تأكّد من اللوحة (ESP32 Dev Module) والمنفذ، وأغلق البرامج الأخرى التي تستخدم المنفذ، ثم أعد المحاولة. وأطفئ البطارية إن وُجدت.</dd>
+      <dt>يقول البرنامج إن الحجم كبير جداً</dt>
+      <dd><i class="ltr">Tools → Partition Scheme → Huge APP (3MB No OTA/1MB SPIFFS)</i></dd>
+      <dt>التطبيق لا يجد <code>shifrabot.local</code></dt>
+      <dd>اكتب عنوان IP الخاص بالروبوت بدلاً منه، وتجده في Settings ← WiFi. ويجب أن يكون الحاسوب والروبوت على الشبكة نفسها.</dd>
+      <dt>النسخة على الإنترنت لا تتصل بروبوتي</dt>
+      <dd>هذا مقصود: النسخة على الإنترنت تعمل مع الروبوت الافتراضي فقط. حمّل التطبيق وافتحه من حاسوبك.</dd>
+      <dt>روبوتي عليه فيرموير قديم</dt>
+      <dd>الفيرموير الأقدم من 1.0 اسمه <code>shifra.local</code>. حدّث الفيرموير، أو اكتب <code>shifra.local</code> في التطبيق.</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>شيفرة بوت <span class="ltr">{{VERSION}}</span> · رخصة MIT · © 2026 Mohammad Alghrawe</span>
+    <span><a href="./">الرئيسية</a> · <a href="build.html">English</a> · <a href="https://github.com/OWNER/shifrabot">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

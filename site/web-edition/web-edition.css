@@ -1,0 +1,24 @@
+/* ShifraBot online demo: hide everything that would talk to a real robot. */
+.web-edition #btn-disconnect,
+.web-edition #connect label[for="host"],
+.web-edition #connect .host-row,
+.web-edition #connect-status,
+.web-edition #connect-busy,
+.web-edition #connect .or {
+  display: none !important;
+}
+
+.we-badge {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 9999;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: 600 12px/1.6 system-ui, sans-serif;
+  color: #fff;
+  background: rgba(30, 30, 40, .78);
+  text-decoration: none;
+  opacity: .85;
+}
+.we-badge:hover { opacity: 1; }

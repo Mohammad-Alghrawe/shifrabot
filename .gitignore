@@ -1,0 +1,11 @@
+# Never commit or publish the teacher's solutions
+teacher/
+*Solutions*.html
+*solutions*.html
+
+# Build output of tools/build-pages.py
+_site/
+
+node_modules/
+.DS_Store
+Thumbs.db

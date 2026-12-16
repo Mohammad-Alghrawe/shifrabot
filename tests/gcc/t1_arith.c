@@ -1,0 +1,32 @@
+int main() {
+  int8_t a = 100; a = a + 50; printf("%d\n", a);
+  uint8_t b = 250; b += 10; printf("%u\n", b);
+  uint8_t c = 0; c--; printf("%u\n", c);
+  int8_t d = -128; d--; printf("%d\n", d);
+  printf("%d %d %d %d\n", -7 / 2, -7 % 2, 7 / -2, 7 % -2);
+  unsigned int u = 1; int s = -1;
+  printf("%d\n", s < u);
+  printf("%d\n", s < (int)u);
+  uint8_t x = 200, y = 100; int z = x + y; printf("%d\n", z);
+  printf("%u\n", (unsigned)(x * y));
+  printf("%x %X %o %#x %08x\n", 255, 255, 8, 255, 0xBEEF);
+  printf("%d\n", 1 << 31);
+  printf("%u\n", 1u << 31);
+  printf("%d %d\n", -16 >> 2, (int)(0xF0u >> 4));
+  printf("[%5d][%-5d][%05d][%+d][% d]\n", 42, 42, 42, 42, 42);
+  char ch = 'A' + 2; printf("%c %d\n", ch, ch);
+  printf("%d\n", 'z' - 'a');
+  int big = 2147483647; big = big + 1; printf("%d\n", big);
+  short sh = 40000; printf("%d\n", sh);
+  unsigned short us = -1; printf("%u\n", us);
+  printf("%d %d %d\n", 5 & 3, 5 | 3, 5 ^ 3);
+  printf("%d %d\n", ~0, !5);
+  uint8_t bits = 0; bits |= FX_BLUSH | FX_WINK_R; bits &= ~FX_BLUSH; printf("%d\n", bits);
+  printf("%d\n", (int)sizeof(Face));
+  printf("%d %d %d\n", (int)sizeof(int8_t), (int)sizeof(int16_t), (int)sizeof(uint32_t));
+  int k = 10; k *= 3; k -= 4; k /= 5; k %= 4; k <<= 3; k >>= 1; k ^= 7; printf("%d\n", k);
+  int i = 5; int j = i++ + ++i; printf("%d %d\n", i, j);
+  printf("%d\n", 0x7f + 0b101);
+  printf("%d\n", 017);
+  return 0;
+}

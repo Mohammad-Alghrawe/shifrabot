@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShifraBot</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- 1. Connect screen -->
+<section id="connect" class="screen">
+  <div class="card">
+    <div class="brand">ShifraBot</div>
+    <div class="brand-sub">Learn C by writing into a robot's memory</div>
+    <div id="ver-connect" class="ver-line"></div>
+
+    <label class="field-label" for="host">Robot address</label>
+    <div class="host-row">
+      <input id="host" type="text" spellcheck="false" autocomplete="off" placeholder="shifrabot.local or 192.168.4.1">
+      <button id="btn-connect" class="btn btn-primary">Connect</button>
+    </div>
+    <div id="connect-status" class="connect-status" aria-live="polite"></div>
+    <div id="connect-busy" class="connect-busy" hidden>
+      <button id="btn-retry" class="btn btn-sm">Retry now</button>
+      <button id="btn-cancel" class="btn btn-sm">Cancel</button>
+    </div>
+    <div id="https-warn" class="warn" hidden>
+      This page is on https://, so the browser blocks ws:// connections to the robot.
+      Open the app from the robot (http://shifrabot.local) or from a local file.
+    </div>
+
+    <div class="or"><span>or</span></div>
+    <button id="btn-virtual" class="btn btn-wide">Use the virtual robot</button>
+    <div class="hint">Works without the hardware. Click the virtual face to touch it.</div>
+  </div>
+</section>
+
+<!-- Main view -->
+<section id="main" class="screen" hidden>
+  <header class="topbar">
+    <div class="brand-small">ShifraBot <span id="ver-top" class="ver"></span></div>
+    <div id="pill" class="pill"><span class="pill-dot"></span><span id="pill-text">Offline</span></div>
+    <div id="link-info" class="link-info"></div>
+    <div id="mode-badge" class="badge">local</div>
+    <div class="spacer"></div>
+    <button id="btn-missions" class="btn btn-sm q-topbtn" title="The course: units, progress and stars">★ Course</button>
+    <button id="btn-focus" class="btn btn-sm" title="Pomodoro-style focus timer on the robot's face">🍅 Focus</button>
+    <button id="btn-quiz" class="btn btn-sm" title="Multiple-choice quiz on the robot's face — answer by touching">📝 Quiz</button>
+    <label class="p-check top-check" title="Ask the robot for its struct 5 times a second while it is in local mode">
+      <input id="mirror" type="checkbox" checked> Mirror
+    </label>
+    <button id="btn-face" class="btn btn-sm" title="Show or hide the robot face on screen (the real robot already shows it)" hidden>Face</button>
+    <button id="btn-code" class="btn btn-sm" title="Show or hide the code">Code</button>
+    <button id="btn-panel" class="btn btn-sm" title="Show or hide the lesson, memory and dev panel ( ` )">Panels</button>
+    <button id="btn-disconnect" class="btn btn-sm">Disconnect</button>
+  </header>
+
+  <div id="banner" class="banner" hidden>
+    <span id="banner-text"></span>
+    <button id="btn-banner-retry" class="btn btn-sm">Retry now</button>
+  </div>
+
+  <div class="body">
+    <!-- 5. C code: editor, run controls, output -->
+    <section id="code" class="code"></section>
+
+    <!-- 2. The face (virtual robot, or mirror of the real one) + mission HUD -->
+    <main id="stage" class="stage">
+      <div id="q-hud" class="q-hud" hidden></div>
+      <div id="face-off" class="face-off" hidden>
+        <div class="fo-head"><span class="fo-dot"></span>The face is on the real robot</div>
+        <div id="fo-state" class="fo-state"></div>
+        <button id="btn-face-show" class="btn btn-sm">Show the face here</button>
+      </div>
+      <div class="robot">
+        <div class="antenna"></div>
+        <div class="ear ear-l"></div><div class="ear ear-r"></div>
+        <div class="bezel">
+          <canvas id="face" width="480" height="320" aria-label="Robot face"></canvas>
+        </div>
+        <div id="robot-caption" class="robot-caption"></div>
+      </div>
+    </main>
+
+    <!-- Mission + 6. Memory viewer + 4. temporary struct editor -->
+    <aside id="side" class="side">
+      <div class="tabs" role="tablist">
+        <button class="tab" data-tab="mission" role="tab">Lesson</button>
+        <button class="tab on" data-tab="memview" role="tab">Memory</button>
+        <button class="tab" data-tab="panel" role="tab">Panel</button>
+      </div>
+      <div id="mission" class="tabpane q-tab" hidden></div>
+      <div id="memview" class="tabpane"></div>
+      <div id="panel" class="panel tabpane" hidden></div>
+    </aside>
+  </div>
+</section>
+
+<!-- 3. Effects layer (above everything, never catches clicks) -->
+<div id="fx" class="fx-layer" aria-hidden="true"></div>
+<!-- Mission map, briefing and debrief -->
+<div id="q-modal"></div>
+
+<script src="js/core/version.js"></script>
+<script src="js/robot/face.js"></script>
+<script src="js/robot/render.js"></script>
+<script src="js/robot/link.js"></script>
+<script src="js/robot/virtual.js"></script>
+<script src="js/robot/fx.js"></script>
+<script src="js/ui/panel.js"></script>
+<script src="js/compiler/cc.js"></script>
+<script src="js/compiler/vm.js"></script>
+<script src="js/compiler/linker.js"></script>
+<script src="js/ui/editor.js"></script>
+<script src="js/compiler/make.js"></script>
+<script src="js/ui/terminal.js"></script>
+<script src="js/ui/memview.js"></script>
+<script src="js/compiler/gccsay.js"></script>
+<script src="js/ui/ide.js"></script>
+<script src="js/course/missions.js"></script>
+<script src="js/course/lessons.js"></script>
+<script src="js/course/exercises.js"></script>
+<script src="js/course/project.js"></script>
+<script src="js/ui/viz.js"></script>
+<script src="js/ui/quest.js"></script>
+<script src="js/course/quiz-bank.js"></script>
+<script src="js/ui/focus.js"></script>
+<script src="js/ui/quiz.js"></script>
+<script src="js/ui/app.js"></script>
+</body>
+</html>
