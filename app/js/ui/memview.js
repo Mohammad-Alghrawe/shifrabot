@@ -191,7 +191,7 @@
     var raw = mem.slice(base, base + 16), term = false;
     for (var i = 0; i < 16; i++) if (!raw[i]) term = true;
     var rows = [
-      ['message', 'char[16]', cstr(Array.prototype.slice.call(raw, 0, term ? Array.prototype.indexOf.call(raw, 0) : 16)) + (term ? '' : ' <em>no \\0</em>')],
+      ['message', 'char[16]', esc(cstr(Array.prototype.slice.call(raw, 0, term ? Array.prototype.indexOf.call(raw, 0) : 16))) + (term ? '' : ' <em>no \\0</em>')],
       ['mood', 'uint8_t', f.mood + ' · ' + (Face.MOOD_NAMES[f.mood] || 'unknown (drawn as neutral)')],
       ['look_x', 'int8_t', f.look_x + (Math.abs(f.look_x) > 100 ? ' <em>(robot uses ' + (f.look_x > 0 ? 100 : -100) + ')</em>' : '')],
       ['look_y', 'int8_t', f.look_y + (Math.abs(f.look_y) > 100 ? ' <em>(robot uses ' + (f.look_y > 0 ? 100 : -100) + ')</em>' : '')],

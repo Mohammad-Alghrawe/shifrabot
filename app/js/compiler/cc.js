@@ -301,7 +301,7 @@
 
   // ================= preprocessor: #include, #define =================
   function preprocess(toks, src, warnings) {
-    var out = [], macros = {}, includes = [], k = 0, cond = [];   // cond: [{on, taken, loc}] for #if / #ifdef / #ifndef
+    var out = [], macros = {}, includes = [], k = 0, cond = [], work = 0, MAX_EXPAND = 200000;   // cond: [{on, taken, loc}] for #if / #ifdef / #ifndef
     function live() { for (var i = 0; i < cond.length; i++) if (!cond[i].on) return false; return true; }
     function ifValue(d, loc) {          // #if: a number, defined(X) / defined X, !, &&, ||
       var txt = d.slice(1).map(function (x) { return x.text; }).join(' ');
@@ -334,6 +334,8 @@
     function expandList(list, active, into) {
       for (var i = 0; i < list.length; i++) {
         var t = list[i], m = t.t === 'id' && !active[t.v] ? macros[t.v] : null;
+        // a macro that doubles itself (#define A B B, #define B C C …) grows exponentially and would freeze the page
+        if (++work > MAX_EXPAND) throw CErr('Your macros grow too big: they expand to more than ' + MAX_EXPAND + ' tokens. Does a macro use another one twice, like #define A B B?', t);
         if (!m) { into.push(t); continue; }
         var act = Object.create(active); act[t.v] = true;
         if (!m.fn) { expandList(m.map(function (b) { return copyAt(b, t); }), act, into); continue; }
@@ -1853,6 +1855,8 @@
         symbols: syms
       };
     } catch (e) {
+      // ((((… or {{{{… nested thousands of times: the compiler itself runs out of stack
+      if (e instanceof RangeError) e = CErr('Your code is nested too deeply (thousands of ( or { inside each other). Split it into smaller pieces.', { line: 1, col: 1, pos: 0, end: 1 });
       if (!e.shifra) { e.msg = e.message; throw e; }
       return { ok: false, errors: [e], warnings: warnings };
     }
