@@ -8,6 +8,9 @@
 @font-face { font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/ibm-plex-sans-arabic-600.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
 @font-face { font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/ibm-plex-sans-arabic-700.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
 .build-guide { margin: 28px 0 0; }
+.bmc-qr { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.bmc-qr img { width: 112px; height: 112px; padding: 6px; border-radius: 12px; background: #fff; flex: none; }
+.bmc-qr span { font-size: 13px; line-height: 1.5; color: #9AA3B8; }
 body { margin: 0; background: #0B1020; }
 a { color: #3DDCC8; }
 a:hover { color: #8FF0E3; }
