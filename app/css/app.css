@@ -833,37 +833,129 @@ code { font: 12px var(--mono); background: rgba(255,255,255,.07); padding: 1px 4
 .quiz-widget.done .qw-ra { color: var(--dim); font-size: 11px; }
 .qw-score { margin-top: 10px; text-align: center; }
 
-/* ---------- phones (≤ 640 px) ----------
-   Stacked layout from the 980 px rule above, plus: a top bar that wraps instead of overflowing,
-   a course map that fits, and 16 px text in every field (iOS zooms the page on smaller fields). */
-@media (max-width: 640px) {
-  .topbar { flex-wrap: wrap; gap: 6px 8px; padding: 6px 10px; }
-  .topbar .spacer { flex: 1 0 100%; height: 0; }          /* buttons go to a second row */
-  .topbar .btn-sm { padding: 5px 9px; }
-  .brand-small { font-size: 14px; letter-spacing: 2px; }
-  .badge, .top-check, .link-info { display: none; }
+/* wide screens: the ⋯ group sits in the bar as before; the phone-only parts stay hidden */
+.top-more { display: contents; }
+.top-more-btn, .mnav, .face-big { display: none; }
+
+/* ---------- phones (≤ 760 px, or a phone turned sideways) ----------
+   An app layout instead of one long page: a one-row top bar, a bar of views at the bottom
+   (Code · Robot · Lesson · Memory · Panel), one view at a time, nothing scrolls but the view.
+   In the Code view the face stays visible as a small live strip on top, so Run still shows
+   the face change; it hides while you type, and ⤢ opens the Robot view.
+   Text fields are 16 px: iOS zooms the page on anything smaller. */
+@media (max-width: 760px), (max-height: 500px) and (max-width: 1000px) {
+  html, body { overflow: hidden; }
+  #main { height: 100%; height: 100dvh; }
+
+  /* top bar: one row */
+  .topbar { position: relative; flex-wrap: nowrap; gap: 8px; padding: 6px 10px; padding-top: max(6px, env(safe-area-inset-top)); }
+  .topbar .spacer { flex: 1; }
+  .brand-small { font-size: 14px; letter-spacing: 2px; white-space: nowrap; }
+  .brand-small .ver, .badge, .link-info, #btn-code, #btn-panel { display: none !important; }
+  .pill { padding: 3px 8px; font-size: 11px; white-space: nowrap; min-width: 0; overflow: hidden; }
+  .topbar .btn-sm { padding: 6px 10px; }
+  .top-more-btn { display: block; font-size: 16px; line-height: 1; padding: 6px 12px !important; }
+  .top-more-btn.on { border-color: var(--accent); color: var(--accent); }
+  .top-more { display: none; position: absolute; z-index: 50; top: calc(100% + 4px); right: 8px; min-width: 190px; padding: 6px;
+    flex-direction: column; align-items: stretch; gap: 2px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--line);
+    box-shadow: 0 12px 32px rgba(0,0,0,.55); }
+  .top-more.open { display: flex; }
+  .top-more .btn, .top-more .top-check { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px;
+    background: none; text-align: left; font-size: 14px; color: var(--text); }
+  .top-more .btn:active, .top-more .top-check:active { background: var(--bg3); }
+  .top-more .top-check { display: flex !important; }
+  .top-more .top-check[hidden] { display: none !important; }
+  .top-more #btn-disconnect { color: #ff9a9a; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; margin-top: 4px; }
   .banner { flex-wrap: wrap; font-size: 12px; }
 
-  .ide-bar { flex-wrap: wrap; gap: 6px; }
+  /* the views */
+  .body { flex: 1; flex-direction: column; overflow: hidden; min-height: 0; }
+  .code, .stage, .side { display: none !important; }
+  .code, .side { width: auto; height: auto; flex: 1; min-width: 0; border: 0; }
+  #main[data-view="code"] .code { display: flex !important; }
+  #main[data-view="robot"] .stage { display: flex !important; }
+  #main[data-view="mission"] .side, #main[data-view="memview"] .side, #main[data-view="panel"] .side { display: flex !important; }
+  .side .tabs { display: none; }          /* the bottom bar picks the pane */
+
+  /* Robot view: the whole robot, as big as fits */
+  .stage { flex: 1; min-height: 0; min-width: 0; padding: 34px 12px 10px; justify-content: center; overflow-y: auto; }
+  .robot, .stage.quest .robot { width: min(100%, 560px, calc((100dvh - 230px) * 1.25)); }
+  .q-hud { width: 100%; margin: -12px 0 30px; }
+  .robot-caption { font-size: 11px; margin-top: 8px; }
+
+  /* Code view: a small live face on top of the editor */
+  #main[data-view="code"] .stage { display: flex !important; order: -1; flex: none; flex-direction: row; align-items: center; justify-content: flex-start;
+    gap: 10px; padding: 8px 10px; min-height: 0; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg); }
+  #main[data-view="code"] .robot { order: -1; width: min(34vw, 150px); flex: none; }
+  #main[data-view="code"] .antenna, #main[data-view="code"] .ear { display: none; }
+  #main[data-view="code"] .bezel { padding: 5% 6%; border-radius: 10px; box-shadow: none; }
+  #main[data-view="code"] #face { border-radius: 4px; box-shadow: none; }
+  #main[data-view="code"] .q-hud { flex: 1; min-width: 0; width: auto; max-height: 92px; margin: 0; padding: 6px 10px; overflow: hidden; box-shadow: none; }
+  #main[data-view="code"] .face-big { display: grid; place-items: center; flex: none; margin-left: auto; width: 36px; height: 36px; border-radius: 10px;
+    background: var(--bg3); border: 1px solid var(--line); color: var(--dim); font-size: 18px; cursor: pointer; }
+  #main[data-view="code"].noface .stage { display: none !important; }   /* real robot, face off: it is on the desk */
+  #main[data-view="code"].kbd .stage { display: none !important; }   /* keyboard open: all the room for the code */
+  #main[data-view="code"] .robot { position: relative; }
+  #main[data-view="code"] .robot-caption { display: block; position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%);
+    width: calc(100vw - min(34vw, 150px) - 90px); margin: 0; text-align: left; font-size: 11px; line-height: 1.35; }
+  #main[data-view="code"] .stage.quest .robot-caption { display: none; }   /* the mission HUD takes that place */
+
+  /* real robot with the face hidden: the Robot view is the status card */
+  #main.noface .stage { flex: 1; padding: 14px 12px; justify-content: flex-start; }
+
+  /* mission toasts: above the bottom bar, whatever the view (the stage may be the small strip) */
+  .q-toast { position: fixed; bottom: calc(66px + env(safe-area-inset-bottom)); z-index: 60; width: max-content; max-width: calc(100vw - 24px); }
+
+  /* screen effects: same show, sized for a phone */
+  .fx-md .fx-text { font-size: 26px; }
+  .fx-lg .fx-text { font-size: 34px; }
+  .fx-xl .fx-text { font-size: 40px; letter-spacing: 2px; }
+  .fx-sub { font-size: 12px; }
+
+  /* bottom bar */
+  .mnav { display: flex; flex: none; border-top: 1px solid var(--line); background: var(--bg2); padding-bottom: env(safe-area-inset-bottom); }
+  .mnav button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 0 6px; background: none; border: 0;
+    color: var(--dim); font-size: 10.5px; letter-spacing: .3px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .mnav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mnav button.on { color: var(--accent); }
+  .mnav button.on svg { filter: drop-shadow(0 0 6px rgba(0,229,255,.45)); }
+
+  /* code column */
+  .ide-bar { flex-wrap: wrap; gap: 6px; padding: 6px 8px; }
+  .ide-bar .btn-sm { padding: 6px 10px; }
   .ide-bar .p-select { flex: 1 1 40%; }
+  .ide-bar .spacer { display: none; }
   .ide-ex { width: auto; }
-  .side { height: 85vh; }
-  .stage { order: -1; min-height: 0; padding: 30px 12px 8px; }   /* robot first: Run, and see the face change */
-  .robot { width: min(100%, 64vw, 34vh * 1.25); }
-  .robot-caption { font-size: 11px; margin-top: 6px; }
-  .code { height: 62vh; }
+  .ide-status { min-height: 24px; padding: 3px 10px; }
+  .ide-ed { min-height: 120px; }
+  .ide-con { min-height: 70px; }
 
   /* text fields: 16 px so the page does not zoom when you type */
   .ed { font-size: 16px; }   /* the text box and the highlight inherit it together; line height stays 20 px (editor.js LH) */
   .term-scr, .term-in, .vz-in, select, input[type="text"] { font-size: 16px; }
 
   .q-back { padding: 8px; align-items: flex-start; }
-  .q-card { padding: 16px 14px; border-radius: 14px; max-height: calc(100vh - 16px); }
+  .q-card { padding: 16px 14px; border-radius: 14px; max-height: calc(100dvh - 16px); }
   .q-map-top { flex-wrap: wrap; gap: 8px; }
   .q-map-title { font-size: 18px; letter-spacing: 2px; }
   .q-map .q-grid, .q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .q-node { padding: 12px 4px 8px; }
   .q-node-title { font-size: 12px; }
   .q-welcome { font-size: 12px; }
-  .q-lesson .q-card { height: calc(100vh - 16px); }
+  .q-lesson .q-card { height: calc(100dvh - 16px); }
+}
+
+/* phone turned sideways: the code view puts the small face in a column on the right */
+@media (max-height: 500px) and (max-width: 1000px) {
+  .body { flex-direction: row; }
+  #main[data-view="code"] .stage { order: 1; flex-direction: column; justify-content: flex-start; width: 26vw; border-bottom: 0; border-left: 1px solid var(--line); }
+  #main[data-view="code"] .robot { width: 100%; }
+  #main[data-view="code"] .face-big { margin: 0; align-self: flex-end; }
+  #main[data-view="code"] .q-hud { flex: none; width: 100%; max-height: none; }
+  #main[data-view="code"].kbd .stage { display: flex !important; }   /* sideways there is room for both */
+  #main[data-view="code"] .robot-caption { display: none; }
+  .robot, .stage.quest .robot { width: min(100%, calc((100dvh - 150px) * 1.25)); }
+  .mnav button { flex-direction: row; justify-content: center; gap: 6px; padding: 5px 0; }
+  .mnav svg { width: 18px; height: 18px; }
+  .topbar { padding-top: 4px; padding-bottom: 4px; }
 }

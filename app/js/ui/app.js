@@ -239,11 +239,42 @@
   }
   $('btn-face').onclick = function () { toggleFace(); };
   $('btn-face-show').onclick = function () { toggleFace(true); };
-  function showTab(name) {
+  function showTab(name, keepView) {
     if (PANES.indexOf(name) < 0) name = 'memview';
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) { t.classList.toggle('on', t.dataset.tab === name); });
     PANES.forEach(function (p) { $(p).hidden = p !== name; });
     store.set('tab', name);
+    if (!keepView && phone.matches) setView(name);
+  }
+
+  // ---------------- phones: one view at a time (bottom bar) + the ⋯ menu ----------------
+  // Views: code (with a small live face on top), robot (the face big), and the three side panes.
+  // On wide screens none of this shows; the CSS uses #main[data-view] only inside the phone rule.
+  var phone = window.matchMedia('(max-width: 760px), (max-height: 500px) and (max-width: 1000px)');
+  var VIEWS = ['code', 'robot'].concat(PANES);
+  function setView(v) {
+    if (VIEWS.indexOf(v) < 0) v = 'code';
+    $('main').dataset.view = v;
+    Array.prototype.forEach.call(document.querySelectorAll('.mnav button'), function (b) { b.classList.toggle('on', b.dataset.view === v); });
+    if (PANES.indexOf(v) >= 0) showTab(v, true);
+    store.set('view', v);
+    menu(false);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.mnav button'), function (b) { b.onclick = function () { setView(b.dataset.view); }; });
+  $('btn-face-big').onclick = function () { setView('robot'); };
+  function menu(open) {
+    $('top-more').classList.toggle('open', !!open);
+    $('btn-more').classList.toggle('on', !!open);
+    $('btn-more').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  $('btn-more').onclick = function (e) { e.stopPropagation(); menu(!$('top-more').classList.contains('open')); };
+  $('top-more').addEventListener('click', function (e) { if (e.target.closest('button')) menu(false); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#top-more')) menu(false); });
+  // the on-screen keyboard is open when the visual viewport is much shorter than the layout one:
+  // then the small face makes room for the code (CSS: #main.kbd)
+  if (window.visualViewport) {
+    var kbd = function () { $('main').classList.toggle('kbd', phone.matches && visualViewport.height < window.innerHeight * 0.75); };
+    visualViewport.addEventListener('resize', kbd);
   }
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) { t.onclick = function () { showTab(t.dataset.tab); }; });
   $('btn-panel').onclick = function () { toggleSide(); };
@@ -253,7 +284,8 @@
   });
   toggleSide(params.get('panel') !== '0' && store.get('panel') !== '0');
   toggleCode(params.get('code') !== '0' && store.get('code.show') !== '0');
-  showTab(params.get('tab') || store.get('tab') || 'memview');
+  showTab(params.get('tab') || store.get('tab') || 'memview', true);
+  setView(params.get('view') || store.get('view') || 'code');
 
   // ---------------- missions ----------------
   quest = new ShifraBot.Quest({
@@ -261,7 +293,7 @@
     btn: $('btn-missions'), hud: $('q-hud'), tab: $('mission'), modal: $('q-modal'), stage: $('stage'),
     showFace: function (bytes) { if (link && link.isOpen()) sendFace(bytes); },
     showTab: function (name) { toggleSide(true); showTab(name); },
-    focusCode: function () { toggleCode(true); ide.ed.focus(); }
+    focusCode: function () { toggleCode(true); if (phone.matches) setView('code'); else ide.ed.focus(); }   // a phone would pop up its keyboard
   });
   caption();
 
