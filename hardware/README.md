@@ -1,7 +1,7 @@
 # ShifraBot case
 
 3D-printed head for the WT32-SC01 (ESP32, 3.5" touch screen).
-Assembly guide: https://shifrabot.com/build.html
+Assembly guide: https://mohammad-alghrawe.github.io/shifrabot/build.html
 
 Click any `.stl` file above to see it in 3D on GitHub.
 

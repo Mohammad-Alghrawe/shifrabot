@@ -16,5 +16,5 @@ web-edition/  is added to the app at /app/ by tools/build-pages.py. Do not move 
 What tools/build-pages.py does on GitHub:
   - replaces {{VERSION}} with the version in VERSION
   - replaces github.com/OWNER/ with the real owner of the repository
-  - links to https://app.shifrabot.com become app/
+  - stops if a page links to shifrabot.com: that domain is not ours
   - links to downloads/....zip become the latest GitHub Release

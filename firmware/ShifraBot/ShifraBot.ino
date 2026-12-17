@@ -1,6 +1,6 @@
 // =====================================================================================
 //  ShifraBot - an interactive robot face for the WT32-SC01 (ESP32, 3.5" 480x320 touch screen)
-//  by Mohammad Alghrawe - MIT License - https://shifrabot.com
+//  by Mohammad Alghrawe - MIT License - https://github.com/Mohammad-Alghrawe/shifrabot
 //
 //  The face is one 23-byte struct (Face) in memory. The robot draws only what is in it, and
 //  the ShifraBot app writes it over WiFi (WebSocket, port 81) while students learn C.

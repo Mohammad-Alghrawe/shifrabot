@@ -12,7 +12,7 @@ ShifraBot is a small robot with a face, and a browser app that teaches C from ze
   with 64 KB of memory. Nothing is installed, nothing runs on a server.
 - **On the robot, without a computer**: a quiz (140 questions), a Focus timer and a swipeable C cheatsheet (84 cards).
 
-Try it online with the virtual robot: **https://app.shifrabot.com** · Build the robot: **https://shifrabot.com/build.html**
+Try it online with the virtual robot: **https://mohammad-alghrawe.github.io/shifrabot/app/** · Build the robot: **https://mohammad-alghrawe.github.io/shifrabot/build.html**
 
 ## Run the app
 Open `app/index.html` in Chrome or Edge. It works straight from the disk (`file://`): no server, no build step.

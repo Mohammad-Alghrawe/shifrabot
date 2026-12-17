@@ -57,5 +57,5 @@ The app reads `fw` from `hello` and shows it in its top bar; it uses the robot's
 
 ## Security
 The protocol has no password: anyone on the same network can drive the face. Use the robot on a network you
-trust. The online edition (app.shifrabot.com) cannot reach robots at all: its Content-Security-Policy blocks
+trust. The online edition (https://mohammad-alghrawe.github.io/shifrabot/app/) cannot reach robots at all: its Content-Security-Policy blocks
 WebSocket connections to local addresses.

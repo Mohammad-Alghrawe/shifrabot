@@ -1,7 +1,7 @@
 # Notes for teachers
 
 ## Links
-Add these to `app/index.html` (or to `https://app.shifrabot.com/`):
+Add these to `app/index.html` (or to `https://mohammad-alghrawe.github.io/shifrabot/app/`):
 
 | Link | Opens |
 |---|---|

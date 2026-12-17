@@ -125,7 +125,6 @@ def main():
         s = read(p)
         s = re.sub(r'\{\{\s*VERSION\s*\}\}|__VERSION__|%VERSION%', version, s)
         s = s.replace('github.com/OWNER/', 'github.com/%s/' % OWNER)
-        s = re.sub(r'https?://app\.shifrabot\.com/?', 'app/', s)
         s = re.sub(r'(href=["\'])downloads/[^"\']*\.zip(["\'])',
                    r'\1https://github.com/%s/releases/latest\2' % REPO, s)
         if '{{' in s:
@@ -174,6 +173,9 @@ def main():
             elif target not in files:
                 fail('%s: links to a missing file: %s' % (f, ref))
                 missing += 1
+        # shifrabot.com is not our domain (not bought): a link there could lead to someone else's site
+        if re.search(r'shifrabot\.com', s, re.I):
+            fail('%s: links to shifrabot.com, a domain we do not own. Use relative links or the GitHub Pages address' % f)
         # app index: inline scripts would be blocked by the CSP
         for m in re.finditer(r'<script\b([^>]*)>(.*?)</script>', s, re.I | re.S):
             if 'src' not in m.group(1).lower() and m.group(2).strip():
