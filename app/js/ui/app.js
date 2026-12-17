@@ -141,7 +141,11 @@
       // first time ever: show the missions; a mission in progress: show its face again
       if (!welcomed) {
         welcomed = true;
-        if (!quest.p.seen && !params.get('mission') && !params.get('unit')) setTimeout(function () { quest.showMap(); }, 400);
+        var fresh = !quest.p.seen && !params.get('mission') && !params.get('unit');
+        // first start: the tips (once), then the course map
+        if (store.get('tour.done') !== '1' && !params.get('mission') && !params.get('unit'))
+          setTimeout(function () { startTour(function () { if (fresh) quest.showMap(); }); }, 500);
+        else if (fresh) setTimeout(function () { quest.showMap(); }, 400);
         else if (quest.m && !ide.active()) quest.introFace(quest.m);
       }
       return;
@@ -296,6 +300,53 @@
     focusCode: function () { toggleCode(true); if (phone.matches) setView('code'); else ide.ed.focus(); }   // a phone would pop up its keyboard
   });
   caption();
+
+  // ---------------- first-run tips ----------------
+  // One step per part of the screen. Phones get the Code view first (the small face is on top of it)
+  // and the bottom bar; wide screens get the side tabs. A step whose part is hidden is skipped.
+  var tour = null;
+  function startTour(then) {
+    if (tour) return;
+    var ph = phone.matches, real = !!link && link.kind === 'robot';
+    var toCode = function () { if (ph) setView('code'); };
+    var q = function (sel) { return function () { return document.querySelector(sel); }; };
+    var steps = [
+      { title: '👋 Welcome to ShifraBot',
+        text: 'You learn C by writing into a robot’s memory: its face is a <code>struct</code>, and every byte you change shows up on the face.<br>Six quick tips, then the course.' },
+      { before: toCode, target: function () { return faceShown ? $('face') : $('face-off'); },
+        title: real ? '🤖 The face lives on the robot' : '🤖 Touch the face — try it now!',
+        text: real
+          ? 'Touch the robot’s own screen: tap an eye to wink, tap a cheek to make it smile, hold 1.5 s to put it to sleep, and tap the eyes Left-Right-Left-Right for the secret hacker mode. What it does shows up here too.'
+          : '<ul class="tour-list"><li><b>Tap an eye</b> → it winks, a bit annoyed</li><li><b>Tap a cheek</b> → it smiles and looks your way</li>' +
+            '<li><b>Tap anywhere else</b> → surprised, it looks there</li><li><b>Hold 1.5 s</b> → it falls asleep (hold again to wake it)</li>' +
+            '<li><b>Eyes L · R · L · R</b>, fast → secret hacker mode 🕶</li></ul>Later, your own programs will react to these touches.' },
+      { before: toCode, target: function () { return ide.bRun; },
+        title: '▶ Write, then Run',
+        text: 'Write C in the editor and press <b>Run</b>' + (ph ? '' : ' (Ctrl+Enter)') + ': the program writes into <code>face</code> and the robot changes. ' +
+          '<b>Step</b> runs one line at a time; tap a line number to stop there (a breakpoint).' },
+      { before: toCode, target: q('.ide-con-head'),
+        title: '💬 Output and errors',
+        text: 'What your program prints shows up here. Errors explain what went wrong in plain words, with what <b>gcc</b> would say; tap one to jump to its line. <b>Terminal</b> is a small shell to compile and run like on a real computer.' },
+      ph ? { target: q('.mnav'),
+        title: '🧭 One view at a time',
+        text: '<b>Code</b> with the small face · <b>Robot</b> big (or tap ⤢) · <b>Lesson</b> with the steps of your task · <b>Memory</b>: every byte of <code>face</code> and your variables · <b>Panel</b>: change the face by hand.' }
+         : { target: q('#side .tabs'),
+        title: '🧭 Lesson · Memory · Panel',
+        text: '<b>Lesson</b>: the steps of your task · <b>Memory</b>: every byte of <code>face</code> and your variables, live · <b>Panel</b>: change the face by hand and see the bytes.' },
+      { target: q('#btn-missions'),
+        title: '★ Start the course here',
+        text: '26 units, from your first <code>write()</code> to hacking memory: short lessons, practice checked automatically, exercises and missions with up to 3 stars.' },
+      { target: q(ph ? '#btn-more' : '#btn-tips'),
+        title: ph ? '⋯ More' : '❔ These tips again',
+        text: (ph ? '<b>Focus</b> (a study timer on the face), <b>Quiz</b> (answer by touching the face), these <b>Tips</b> again, and Disconnect.'
+                  : 'Press <b>❔ Tips</b> to see them again. <b>🍅 Focus</b> is a study timer on the face, <b>📝 Quiz</b> is a quiz you answer by touching the face.') +
+          ' Have fun!' }
+    ];
+    menu(false);
+    tour = new ShifraBot.Tour(steps, function () { tour = null; store.set('tour.done', '1'); if (then) then(); });
+    tour.start();
+  }
+  $('btn-tips').onclick = function () { startTour(); };
 
   // ---------------- main loop (~30 fps, like the firmware) ----------------
   var lastFrame = 0, lastIdleMem = 0, idleBytes = null, lastSummary = '', lastSummaryT = 0;

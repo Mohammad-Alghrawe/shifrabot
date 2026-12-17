@@ -833,6 +833,27 @@ code { font: 12px var(--mono); background: rgba(255,255,255,.07); padding: 1px 4
 .quiz-widget.done .qw-ra { color: var(--dim); font-size: 11px; }
 .qw-score { margin-top: 10px; text-align: center; }
 
+/* ---------- first-run tips (tour.js) ---------- */
+.tour { position: fixed; inset: 0; z-index: 200; pointer-events: none; }
+.tour-blk { position: absolute; background: rgba(3,5,8,.72); pointer-events: auto; }
+.tour-hole { position: absolute; border-radius: 12px; box-shadow: 0 0 0 2px var(--accent), 0 0 24px rgba(0,229,255,.45);
+  pointer-events: none; transition: left .25s, top .25s, width .25s, height .25s; }
+.tour-card { position: absolute; pointer-events: auto; padding: 14px 16px 12px; border-radius: 14px; background: var(--bg2);
+  border: 1px solid #1f4c57; box-shadow: 0 16px 48px rgba(0,0,0,.6); font-size: 14px; line-height: 1.5; transition: left .25s, top .25s; }
+.tour-card.in { animation: tour-in .25s ease-out; }
+@keyframes tour-in { from { opacity: 0; transform: translateY(6px); } }
+.tour-title { font-weight: 700; font-size: 16px; margin-bottom: 6px; color: var(--accent); }
+.tour-text { color: var(--text); }
+.tour-text code { font-size: 12px; }
+.tour-list { margin: 2px 0 6px; padding-left: 18px; }
+.tour-list li { margin: 3px 0; }
+.tour-foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.tour-skip { background: none; border: 0; padding: 4px 0; color: var(--dim); cursor: pointer; font-size: 13px; }
+.tour-dots { flex: 1; display: flex; justify-content: center; gap: 5px; }
+.tour-dots i { width: 6px; height: 6px; border-radius: 50%; background: #3a4152; }
+.tour-dots i.on { background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .tour-hole, .tour-card { transition: none; } .tour-card.in { animation: none; } }
+
 /* wide screens: the ⋯ group sits in the bar as before; the phone-only parts stay hidden */
 .top-more { display: contents; }
 .top-more-btn, .mnav, .face-big { display: none; }
