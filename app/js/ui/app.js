@@ -406,9 +406,12 @@
   }
   requestAnimationFrame(frame);
 
-  // Deep links: ?virtual=1 starts the virtual robot, ?host=… connects straight away, ?unit=for&part=learn opens a unit, ?mission=radar a mission
+  // Deep links: ?virtual=1 starts the virtual robot, ?host=… fills in the robot's address (the student presses Connect),
+  // ?connect=1 connects to the usual address, ?unit=for&part=learn opens a unit, ?mission=radar a mission.
+  // A link must never connect the app to an address by itself: ?host= only fills in the field (SECURITY-TESTS 4.2).
   if (params.get('virtual') === '1') $('btn-virtual').click();
-  else if (params.get('host') || params.get('connect') === '1') $('btn-connect').click();
+  else if (params.get('host')) $('btn-connect').focus();
+  else if (params.get('connect') === '1') $('btn-connect').click();
 
   ShifraBot.app = { get link() { return link; }, panel: panel, effects: effects, renderer: renderer, ide: ide, quest: quest, toggleFace: toggleFace };
 

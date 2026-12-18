@@ -3,6 +3,18 @@
 All notable changes to ShifraBot (app and firmware, released together with one version number).
 The development history before the first public release is in [docs/HISTORY-0.x.md](docs/HISTORY-0.x.md).
 
+## [Unreleased]
+
+### Security (audit of 18 December 2026)
+- App: a `?host=` link only fills in the robot's address; the student presses **Connect** (it used to connect by itself).
+- App: messages from the robot must be JSON objects with a `type`; a device sending `null`, arrays or a touch
+  without a zone no longer throws errors in the app. File names in the course's output are escaped.
+- Firmware: Focus times from the app are kept in range (1–120 min work, 1–60 min breaks, 1–10 cycles) and are
+  written to flash only when they change, so a flood of commands can't wear the flash.
+- Tests: `firmware/test/net_fuzz.cpp` (hostile WebSocket messages, `SANITIZE=1` for AddressSanitizer),
+  `tools/browser-security-check.py` + `tests/evil-robot.js` (XSS checks in Chrome, online and downloaded app).
+- Repo: `wifi_secrets.h` is ignored by git; Dependabot keeps the workflow's actions up to date.
+
 ## [1.0.0] — 2026-12-15 · first public release
 
 ### The app

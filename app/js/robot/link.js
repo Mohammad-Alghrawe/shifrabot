@@ -148,6 +148,8 @@
   };
 
   RobotLink.prototype._onJson = function (msg) {
+    // Anything on the network can answer on this address: accept only {"type": "...", ...} objects
+    if (!msg || typeof msg !== 'object' || Array.isArray(msg) || typeof msg.type !== 'string') return;
     switch (msg.type) {
       case 'hello':
         this.info = msg;

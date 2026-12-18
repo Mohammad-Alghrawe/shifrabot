@@ -127,7 +127,13 @@ static long readNum(const char* json, const char* key, long def) {
   const char* p = strstr(json, key); if (!p) return def;
   p = strchr(p, ':'); if (!p) return def; p++;
   while (*p == ' ') p++;
-  return strtol(p, NULL, 10);
+  char* end; long v = strtol(p, &end, 10);
+  return end == p ? def : v;
+}
+// the same, kept inside [lo, hi]: anything on the WiFi can send these numbers
+static long readNumIn(const char* json, const char* key, long def, long lo, long hi) {
+  long v = readNum(json, key, def);
+  return v < lo ? lo : v > hi ? hi : v;
 }
 
 void handleFocusCmd(const char* json) {
@@ -137,8 +143,8 @@ void handleFocusCmd(const char* json) {
     if (strstr(a, "pause"))  { if (activeMode == AM_FOCUS) { focusSt.paused = true;  focusBroadcast(); } return; }
     if (strstr(a, "resume")) { if (activeMode == AM_FOCUS) { focusSt.paused = false; focusSt.lastTickMs = millis(); focusBroadcast(); } return; }
   }
-  focusStart((uint32_t)readNum(json, "\"work\"", 1500), (uint32_t)readNum(json, "\"brk\"", 300),
-             (uint32_t)readNum(json, "\"longBrk\"", 900), (uint8_t)readNum(json, "\"cycles\"", 4));
+  focusStart((uint32_t)readNumIn(json, "\"work\"", 1500, 60, 7200), (uint32_t)readNumIn(json, "\"brk\"", 300, 60, 3600),
+             (uint32_t)readNumIn(json, "\"longBrk\"", 900, 60, 3600), (uint8_t)readNumIn(json, "\"cycles\"", 4, 1, 10));
 }
 
 // start a new focus session (from the app's command or from the robot's FOCUS menu)
@@ -151,11 +157,16 @@ void focusStart(uint32_t work, uint32_t brk, uint32_t longBrk, uint8_t cycles) {
   focusSt.remain = focusSt.workSec;
   focusSt.startedAtMs = focusSt.lastTickMs = millis();
   activeMode = AM_FOCUS;
-  // persist, so a reset doesn't lose a session
-  prefs.begin("shifra", false);
-  prefs.putULong("fok_w", focusSt.workSec); prefs.putULong("fok_b", focusSt.brkSec);
-  prefs.putULong("fok_L", focusSt.longBrkSec); prefs.putUChar("fok_c", focusSt.cycles);
-  prefs.end();
+  // persist, so a reset doesn't lose a session. Only when something changed: a flood of focus
+  // commands from the network must not wear out the flash.
+  static uint32_t savedW, savedB, savedL; static uint8_t savedC; static bool saved = false;
+  if (!saved || savedW != focusSt.workSec || savedB != focusSt.brkSec || savedL != focusSt.longBrkSec || savedC != focusSt.cycles) {
+    prefs.begin("shifra", false);
+    prefs.putULong("fok_w", focusSt.workSec); prefs.putULong("fok_b", focusSt.brkSec);
+    prefs.putULong("fok_L", focusSt.longBrkSec); prefs.putUChar("fok_c", focusSt.cycles);
+    prefs.end();
+    savedW = focusSt.workSec; savedB = focusSt.brkSec; savedL = focusSt.longBrkSec; savedC = focusSt.cycles; saved = true;
+  }
   focusBroadcast();
 }
 

@@ -4,7 +4,10 @@ What we protect, how we attack it, and what must happen. Run the automatic part 
 go through the manual part before every release that changes the app's UI, the firmware or the website.
 
 Status: ✅ passed · 🔧 was broken, fixed · ⬜ not tested yet · ⚠️ known risk, accepted for now.
-Last full run: **16 December 2026** (app 1.0.0, site on GitHub Pages).
+Last full run: **18 December 2026** (app 1.0.0 + audit fixes, site on GitHub Pages).
+
+Automatic browser check for sections 2, 3.2, 3.3 and 4.2: `python3 tools/build-pages.py && python3 tools/browser-security-check.py`
+(Playwright + Chrome; `cd tests && npm install ws` for the fake robot). Firmware: `SANITIZE=1 sh firmware/test/run.sh`.
 
 ## What is at risk
 
@@ -45,12 +48,12 @@ DevTools → Console → `document.getElementById('pwn')` must be `null`.
 | 2.2 | the same HTML inside the source, so it appears in a compile error | ✅ |
 | 2.3 | HTML in `face.message` (16 bytes): `<b id=pwn>XSS</b>` → **Memory tab** | 🔧 **was injected** into the Memory tab, fixed (`esc()` in `memview.js`) |
 | 2.4 | HTML in the face summary while the face is hidden | ✅ escaped |
-| 2.5 | file names in the terminal: `touch "<b id=pwn>x</b>.c"`, `ls`, tabs, `make` errors | ⬜ |
-| 2.6 | program arguments with HTML: `./a.out "<b id=pwn>x</b>"` | ⬜ |
-| 2.7 | URL parameters with HTML or `javascript:`: `?ex=`, `?unit=`, `?mission=`, `?tab=`, `?part=`, `?host=` | ⬜ |
-| 2.8 | edited `localStorage` (`shifra.*` keys) with HTML or broken JSON: the app must still start | ⬜ |
-| 2.9 | a fake robot (`tests/mock-robot.js` changed) that sends HTML in `hello` (`host`, `fw`), events and quiz answers | ⬜ |
-| 2.10 | memory view with HTML in a **string variable** (not only `face.message`) | ⬜ (values use `esc()`, confirm) |
+| 2.5 | file names in the terminal: `touch "<b id=pwn>x</b>.c"`, `ls`, tabs, `make` errors | ✅ terminal uses `textContent`; the + tab refuses such names. 🔧 stored names in the course output now escaped |
+| 2.6 | program arguments with HTML: `./a.out "<b id=pwn>x</b>"` | ✅ |
+| 2.7 | URL parameters with HTML or `javascript:`: `?ex=`, `?unit=`, `?mission=`, `?tab=`, `?part=`, `?host=` | ✅ 9 parameters × 4 values, online and downloaded |
+| 2.8 | edited `localStorage` (`shifra.*` keys) with HTML or broken JSON: the app must still start | ✅ HTML, broken JSON, `null`, arrays, `__proto__` |
+| 2.9 | a fake robot (`tests/mock-robot.js` changed) that sends HTML in `hello` (`host`, `fw`), events and quiz answers | ✅ nothing injected (`tests/evil-robot.js`). 🔧 `null` / arrays / touch without zone threw errors, fixed in `link.js` and `fx.js` |
+| 2.10 | memory view with HTML in a **string variable** (not only `face.message`) | ✅ |
 
 Rule for the code: everything that came from the student, a file, the URL, `localStorage` or the robot goes
 through `textContent` or `esc()`. Never through `innerHTML` as it is.
@@ -60,10 +63,10 @@ through `textContent` or `esc()`. Never through `innerHTML` as it is.
 | # | Test | Must | Status |
 |---|---|---|---|
 | 3.1 | open `/app/` | virtual robot, no connect screen, "Online demo" badge | ✅ |
-| 3.2 | Console: `new WebSocket('ws://shifrabot.local:81')` | refused (CSP + https) | ⬜ |
-| 3.3 | Console: `fetch('https://example.com')` | refused by CSP | ⬜ |
-| 3.4 | DevTools → Network while using the app | requests only to the site itself | ⬜ |
-| 3.5 | `/teacher/`, `/tests/`, `/firmware/`, `/tools/`, `/docs/`, `*.md` | 404 | ⬜ (build-pages.py checks it, confirm live) |
+| 3.2 | Console: `new WebSocket('ws://shifrabot.local:81')` | refused (CSP + https) | ✅ |
+| 3.3 | Console: `fetch('https://example.com')` | refused by CSP | ✅ (inline scripts refused too) |
+| 3.4 | DevTools → Network while using the app | requests only to the site itself | ✅ enforced by `connect-src 'self'` (see 3.3) |
+| 3.5 | `/teacher/`, `/tests/`, `/firmware/`, `/tools/`, `/docs/`, `*.md` | 404 | ✅ checked live 18-12 |
 | 3.6 | the site inside an `<iframe>` on another site | ⚠️ works: GitHub Pages can't send `frame-ancestors`. Low risk (no login, no buttons that do anything outside the page) |
 | 3.7 | security headers (securityheaders.com) | ⚠️ weaker than on a VPS: no HSTS / headers on GitHub Pages |
 
@@ -71,8 +74,8 @@ through `textContent` or `esc()`. Never through `innerHTML` as it is.
 
 | # | Test | Must | Status |
 |---|---|---|---|
-| 4.1 | all of section 2 again in the downloaded app | same results (there is **no CSP** here) | ⬜ |
-| 4.2 | `index.html?host=evil.example` | ⚠️ connects to that host by itself. Better: only fill in the address, connect after a click | ⬜ |
+| 4.1 | all of section 2 again in the downloaded app | same results (there is **no CSP** here) | ✅ |
+| 4.2 | `index.html?host=evil.example` | only fills in the address, connects after a click | 🔧 connected by itself, fixed |
 | 4.3 | Chrome "local network access" prompt when connecting to `shifrabot.local` | documented for users | ⬜ |
 
 ## 5. Robot (firmware)
@@ -81,13 +84,13 @@ Use `tests/mock-robot.js` as a template for a small attacker script, on a networ
 
 | # | Attack | Must | Status |
 |---|---|---|---|
-| 5.1 | binary frames of 0, 1, 22, 24, 1000, 65 000 bytes | ignored, no reboot | ⬜ |
-| 5.2 | broken JSON, huge JSON (100 KB), JSON with wrong types, unknown commands | ignored, no reboot | ⬜ |
+| 5.1 | binary frames of 0, 1, 22, 24, 1000, 65 000 bytes | ignored, no reboot | ✅ `net_fuzz` |
+| 5.2 | broken JSON, huge JSON (100 KB), JSON with wrong types, unknown commands | ignored, no reboot | ✅ `net_fuzz` + 20 000 random messages, AddressSanitizer clean |
 | 5.3 | 1000 messages a second for a minute | stays responsive, touch still works | ⬜ |
 | 5.4 | 10 clients at the same time | no crash | ⬜ |
-| 5.5 | `face.message` with 16 bytes and no `\0`, control characters, bytes 128–255 | drawn safely, no read past 16 bytes | ⬜ |
-| 5.6 | quiz / focus commands with out-of-range numbers (negative, 0, 255, 65 535) | clamped | ⬜ |
-| 5.7 | anyone on the WiFi can control the face | ⚠️ no password on the WebSocket. Planned: a pairing code shown on the robot |
+| 5.5 | `face.message` with 16 bytes and no `\0`, control characters, bytes 128–255 | drawn safely, no read past 16 bytes | ✅ `net_fuzz` (every byte value) |
+| 5.6 | quiz / focus commands with out-of-range numbers (negative, 0, 255, 65 535) | clamped | 🔧 focus times were not clamped and every command wrote the flash; fixed |
+| 5.7 | anyone on the WiFi can control the face | ⚠️ no password on the WebSocket, and no `Origin` check: a web page open on a computer on the same WiFi can also talk to `ws://shifrabot.local:81` (Chrome now asks before letting public sites reach the local network). Worst case: someone changes the face, starts a quiz or a timer. Nothing can be read from the robot (no WiFi password, no files). Planned: a pairing code shown on the robot |
 | 5.8 | fallback access point `ShifraBot-xxxx` / `shifrabot` | ⚠️ same password on every robot. Planned: random per robot, shown on screen |
 
 ## 6. Repository and publishing
@@ -98,9 +101,11 @@ Use `tests/mock-robot.js` as a template for a small attacker script, on a networ
 | 6.2 | 2FA on the GitHub account | ⬜ |
 | 6.3 | Settings → Code security: **Secret scanning** and **Push protection** on | ⬜ |
 | 6.4 | Settings → Branches: protect `main` (no force push, no deletion) | ⬜ |
-| 6.5 | Dependabot for GitHub Actions (`.github/dependabot.yml`), or pin actions to a commit SHA | ⬜ |
+| 6.5 | Dependabot for GitHub Actions (`.github/dependabot.yml`), or pin actions to a commit SHA | ✅ Dependabot added |
 | 6.6 | the workflow only has `contents: read`, `pages: write`, `id-token: write`, and never `pull_request_target` | ✅ |
 | 6.7 | Settings → Actions → "Fork pull request workflows": require approval | ⬜ |
+| 6.8 | `wifi_secrets.h` (your WiFi password) can't be committed | ✅ in `.gitignore` |
+| 6.9 | no tokens, keys or passwords in the whole git history | ✅ 18-12 |
 
 ## How to add a case
 

@@ -1061,7 +1061,7 @@
   Q.runSnippet = function (src, out, args, files, main) {
     var multi = files && ShifraBot.Linker.isMulti(files);
     var res = multi ? ShifraBot.Linker.build(files, main) : ShifraBot.C.compile(src), h = '';
-    var at = function (e) { return e.kind === 'link' ? 'Linker: ' : e.line ? (e.file ? e.file + ':' + e.line : 'Line ' + e.line) + ': ' : ''; };
+    var at = function (e) { return e.kind === 'link' ? 'Linker: ' : e.line ? (e.file ? esc(e.file) + ':' + (e.line | 0) : 'Line ' + (e.line | 0)) + ': ' : ''; };
     var GS = ShifraBot.GccSays;
     var gcc = function (e) {   // what gcc prints for the same mistake (gccsay.js)
       var g = GS && GS.lookup(e, e.file && files && files[e.file] != null ? files[e.file] : src, e.file || main || 'main.c');
@@ -1082,7 +1082,7 @@
     if (r.err) h += '<pre class="con-out con-err">' + esc(r.err) + '</pre>';
     if (r.out) h += '<pre class="con-out">' + esc(r.out) + '</pre>';
     r.notes.forEach(function (n) { h += '<div class="con-msg note"><div class="con-head">● ' + (n.line ? 'Line ' + n.line + ': ' : '') + esc(n.msg) + '</div></div>'; });
-    if (r.error) h += '<div class="con-msg error"><div class="con-head">✖ ' + (r.error.file ? r.error.file + ':' : 'Line ') + (r.error.line || '?') + ': ' + esc(r.error.message) + '</div>' + (r.error.hint ? '<div class="con-hint">' + esc(r.error.hint) + '</div>' : '') + '</div>';
+    if (r.error) h += '<div class="con-msg error"><div class="con-head">✖ ' + (r.error.file ? esc(r.error.file) + ':' : 'Line ') + ((r.error.line | 0) || '?') + ': ' + esc(r.error.message) + '</div>' + (r.error.hint ? '<div class="con-hint">' + esc(r.error.hint) + '</div>' : '') + '</div>';
     if (r.waiting) h += '<div class="q-sub">This program waits for a touch — copy it into the editor to try it with the robot.</div>';
     if (r.timeout) h += '<div class="q-sub">Stopped: this program runs too long for a quick example.</div>';
     var kind = r.error ? '<div class="l-kind bad">Runtime error — it stopped on line ' + (r.error.line || '?') + '</div>' : '<div class="l-kind">Output' + (r.frames.length > 1 ? ' · watch ShifraBot ↗' : '') + '</div>';

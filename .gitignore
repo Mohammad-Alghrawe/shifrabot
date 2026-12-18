@@ -9,3 +9,7 @@ _site/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Your WiFi name and password for the firmware: never commit them
+firmware/ShifraBot/wifi_secrets.h
+firmware/test/shots/

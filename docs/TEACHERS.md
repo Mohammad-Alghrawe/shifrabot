@@ -10,7 +10,7 @@ Add these to `app/index.html` (or to `https://mohammad-alghrawe.github.io/shifra
 | `?ex=putnbr/00` | an exercise (unit id / number) |
 | `?mission=radar` | a mission |
 | `?virtual=1` | start on the virtual robot |
-| `?host=192.168.1.50` | connect to this robot address |
+| `?host=192.168.1.50` | fill in this robot address (the student presses **Connect**) |
 
 Unit ids, in course order: hello, syntax, robot, build, reader, vars, types, bases, ops, casts, decide, for,
 while, func, arrays, strings, putnbr, printf, structs, pointers, idioms, heap, args, bits, memory, files.

@@ -26,7 +26,7 @@
         var fx = ev.x != null ? ev.x / 479 : (ZONE_X[ev.zone] || 0.5);
         this.ripple(fx, c);
         this.rise({ x: fx, cls: ev.gesture === 'long' ? 'fx-md' : 'fx-sm', color: c,
-          text: ev.gesture === 'long' ? 'LONG PRESS' : 'TAP', sub: ev.zone.replace('_', ' ') });
+          text: ev.gesture === 'long' ? 'LONG PRESS' : 'TAP', sub: String(ev.zone || '').replace('_', ' ') });
         break;
       }
       case 'secret':
