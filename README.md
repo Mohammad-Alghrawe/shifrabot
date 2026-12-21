@@ -79,7 +79,7 @@ The basic build needs **no soldering** and costs about **28–55 €**.
 
 - 📖 **[Assembly guide](https://mohammad-alghrawe.github.io/shifrabot/build.html)** · **[بالعربية](https://mohammad-alghrawe.github.io/shifrabot/build-ar.html)**: parts, budget, power, 9 steps, troubleshooting.
 - 🧩 **[Case files](hardware/)**: STL files you can print. GitHub shows them in 3D.
-- 💾 **[Firmware](firmware/)**: open `firmware/ShifraBot/ShifraBot.ino` in the Arduino IDE, install **LovyanGFX** and **WebSockets** (Markus Sattler), choose *ESP32 Dev Module* and upload. Details in [firmware/README.md](firmware/README.md).
+- 💾 **[Firmware](firmware/)**: open `firmware/ShifraBot/ShifraBot.ino` in the Arduino IDE, install **LovyanGFX** and **WebSockets** (Markus Sattler), choose *ESP32 Dev Module* and the partition scheme *Minimal SPIFFS (1.9MB APP with OTA)*, and upload. After that, new versions install over WiFi (Settings → WiFi → Update). Details in [firmware/README.md](firmware/README.md) and [firmware/UPDATE.md](firmware/UPDATE.md).
 
 The app and the firmware share one version number and are released together.
 
@@ -105,6 +105,7 @@ More in [docs/TEACHERS.md](docs/TEACHERS.md).
 - Programs, progress and settings stay in the browser. No accounts, no cookies, no tracking.
 - The online app cannot reach any robot or device on your network: its Content-Security-Policy only allows the site itself.
 - Hostile programs (macro bombs, endless recursion, writing past memory…) are tested on every push. See [docs/SECURITY-TESTS.md](docs/SECURITY-TESTS.md).
+- The robot installs an online update only after a tap on its own screen, and only if the firmware is signed with the maker's key (kept offline, never on GitHub). If the new version doesn't start, the old one comes back.
 - The robot has no password on its WebSocket yet: use it on a network you trust.
 
 ## ☕ Support

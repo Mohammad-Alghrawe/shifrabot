@@ -39,6 +39,7 @@ void startMdns() {
   if (MDNS.begin(ROBOT_HOSTNAME)) {
     MDNS.addService("shifrabot", "tcp", WS_PORT);
     MDNS.addService("ws", "tcp", WS_PORT);
+    if (otaState == OTA_WAIT || otaState == OTA_BUSY) MDNS.enableArduino(OTA_PORT, true);   // update window open
   }
 }
 
@@ -158,6 +159,7 @@ void handleCommand(uint8_t num, const char* json) {
 }
 
 void wsEvent(uint8_t num, WStype_t type, uint8_t* payload, size_t len) {
+  if (otaState == OTA_BUSY && (type == WStype_BIN || type == WStype_TEXT)) return;   // an update owns the screen
   switch (type) {
     case WStype_CONNECTED:
       Serial.printf("WS: client %u connected\n", num);

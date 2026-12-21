@@ -59,3 +59,7 @@ The app reads `fw` from `hello` and shows it in its top bar; it uses the robot's
 The protocol has no password: anyone on the same network can drive the face. Use the robot on a network you
 trust. The online edition (https://mohammad-alghrawe.github.io/shifrabot/app/) cannot reach robots at all: its Content-Security-Policy blocks
 WebSocket connections to local addresses.
+
+Firmware updates don't use this protocol. Local updates listen on port 3232 (Arduino IDE) and port 80 (browser)
+only while the UPDATE screen is open on the robot, with the code it shows; online updates are fetched by the robot
+from GitHub Releases and must be signed. See [../firmware/UPDATE.md](../firmware/UPDATE.md).

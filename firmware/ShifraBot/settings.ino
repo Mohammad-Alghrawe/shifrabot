@@ -79,7 +79,7 @@ void drawSettings(bool full) {
   drawButton(B_LEARN, "Learn", true);
   drawButton(B_DONE, "Done", false);
   drawButton(B_HACK, "H4CK", isHacker());
-  drawButton(B_WIFI, "WiFi", false);
+  drawButton(B_WIFI, updAvailable() ? "WiFi *" : "WiFi", updAvailable());   // * = a new version is ready
 }
 
 void openSettings() {

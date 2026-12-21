@@ -4,7 +4,8 @@ What we protect, how we attack it, and what must happen. Run the automatic part 
 go through the manual part before every release that changes the app's UI, the firmware or the website.
 
 Status: ✅ passed · 🔧 was broken, fixed · ⬜ not tested yet · ⚠️ known risk, accepted for now.
-Last full run: **18 December 2026** (app 1.0.0 + audit fixes, site on GitHub Pages).
+Last full run: **18 December 2026** (app 1.0.0 + audit fixes, site on GitHub Pages). Part 7 (firmware updates):
+**21 December 2026**, automatic parts only; the ⬜ rows need a real robot.
 
 Automatic browser check for sections 2, 3.2, 3.3 and 4.2: `python3 tools/build-pages.py && python3 tools/browser-security-check.py`
 (Playwright + Chrome; `cd tests && npm install ws` for the fake robot). Firmware: `SANITIZE=1 sh firmware/test/run.sh`.
@@ -17,6 +18,8 @@ Automatic browser check for sections 2, 3.2, 3.3 and 4.2: `python3 tools/build-p
 | The downloaded app (`file://`, **no CSP**) | crafted code or file, a fake "robot", a crafted link | XSS without any CSP to stop it |
 | The robot on the network | anyone on the same WiFi | controls the face, crashes the firmware |
 | The repository and the site | a stolen GitHub login, a bad workflow | defaced site, leaked teacher solutions |
+| Firmware updates | anyone on the WiFi, a fake server, a stolen GitHub login | someone else's firmware on every robot |
+| The firmware signing key (`~/.shifrabot/`) | malware or a thief on the maker's computer | signed malicious firmware: rotate the key (7.15) |
 
 The student's C code never runs as JavaScript: it is compiled to the VM's own instructions and runs in a
 64 KB `Uint8Array`. So "malicious C" can only try to crash or freeze the compiler and the VM, or to put
@@ -107,7 +110,34 @@ Use `tests/mock-robot.js` as a template for a small attacker script, on a networ
 | 6.8 | `wifi_secrets.h` (your WiFi password) can't be committed | ✅ in `.gitignore` |
 | 6.9 | no tokens, keys or passwords in the whole git history | ✅ 18-12 |
 
+## 7. Firmware updates (1.1.0)
+
+Automatic: `node tests/test-fw-sign.js` (every push), and in `sh firmware/test/run.sh` the parts `ota_sim` and
+`fw_verify` (`SANITIZE=1` for AddressSanitizer + UBSan; `fw_verify` needs `libmbedtls-dev`).
+
+| # | Attack | Must | Status |
+|---|---|---|---|
+| 7.1 | upload from the IDE or a browser while no UPDATE screen is open | nothing listens on 3232 or 80 | ✅ `ota_sim` (listeners start only with the screen) |
+| 7.2 | guess the code: 5 wrong codes from the IDE or the browser | window closes; reopening gives a new code | ✅ `ota_sim` |
+| 7.3 | the same code in two windows | never: 6 random letters per window, forgotten on close | ✅ `ota_sim` |
+| 7.4 | window left open | closes by itself after 10 minutes | ✅ `ota_sim` |
+| 7.5 | manifest changed after signing (version, board, file, size, sha256, notes) | *Signature does not match*, nothing installed | ✅ `fw_verify` + `test-fw-sign` |
+| 7.6 | manifest signed by another key, a cut or garbled signature, no signature | refused | ✅ same |
+| 7.7 | the same key twice in the JSON, `\n` or quotes in a field, `../` in the file name, version `1.2` | refused before the signature is even checked | ✅ `fw_verify` |
+| 7.8 | 20 000 manifests with 1–4 random bytes changed | never a crash, never accepted with a changed field | ✅ `fw_verify` (AddressSanitizer clean) |
+| 7.9 | an older or the same version, correctly signed (downgrade / replay) | *Up to date*, not offered | ✅ `fw_verify` |
+| 7.10 | a correctly signed firmware for the other board | *Made for another board*; the image's chip id is checked too | ✅ `fw_verify` + `test-fw-sign` |
+| 7.11 | the downloaded file differs from the signed SHA-256 or size | thrown away, old firmware stays | ✅ hash path in `fw_verify`; ⬜ on a robot (swap the `.bin` of a test release) |
+| 7.12 | a fake server or a TLS man in the middle (e.g. mitmproxy with its own CA) | HTTPS fails (certificate), nothing installed | ⬜ on a robot |
+| 7.13 | pull the power half way through a download | the old firmware starts | ⬜ on a robot |
+| 7.14 | a new firmware that crashes at boot (e.g. `abort()` in `setup()`), installed online | the old firmware comes back after the crash, *Update undone* | ⬜ on a robot |
+| 7.15 | the private key is lost or stolen | ⚠️ make a new key (`keygen` after deleting the old one), install the firmware with the new `fw_pubkey.h` by wire or local upload on every robot. Until then the old key could sign updates for robots that still have it |
+| 7.16 | a private key committed to the repo | `test-fw-sign.js` fails the push; `.gitignore` blocks `*.pem` | ✅ |
+| 7.17 | GitHub: release immutability, tag ruleset `v*`, 2FA (`firmware/UPDATE.md`, C3) | ⬜ settings |
+| 7.18 | the browser upload sends the code with HTTP Basic auth, in clear on the WiFi | ⚠️ accepted: the code is valid for one 10-minute window only. The IDE upload uses challenge-response |
+
 ## How to add a case
 
 - A hostile C program: add a line to `cases` in `tests/test-security.js`.
 - A browser or robot case: add a row here, test it, and write the date of the run at the top.
+- An update / signature case: a line in `firmware/test/make-fw-vectors.js` (robot side) or `tests/test-fw-sign.js` (tool side).

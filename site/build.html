@@ -148,12 +148,13 @@
       </li>
       <li>
         <h3>Get the firmware</h3>
-        <p>Download the <a href="https://github.com/OWNER/shifrabot/releases/latest">latest release</a> and copy the whole <code>firmware/ShifraBot</code> folder: it has 11 files that open as tabs. Open <code>ShifraBot.ino</code>.</p>
+        <p>Download the <a href="https://github.com/OWNER/shifrabot/releases/latest">latest release</a> and copy the whole <code>firmware/ShifraBot</code> folder: it has 15 files that open as tabs. Open <code>ShifraBot.ino</code>.</p>
         <p>Optional: put your WiFi in a <code>wifi_secrets.h</code> next to it, with <code>#define WIFI_SSID "…"</code> and <code>#define WIFI_PASS "…"</code>.</p>
       </li>
       <li>
         <h3>Upload</h3>
-        <p>Connect the board with the USB-C cable. Board <b>ESP32 Dev Module</b>, choose its port, press <b>Upload</b>. The splash screen shows <code>v{{VERSION}}</code>.</p>
+        <p>Connect the board with the USB-C cable. Board <b>ESP32 Dev Module</b>, choose its port, and <b>Tools → Partition Scheme → Minimal SPIFFS (1.9MB APP with OTA/190KB SPIFFS)</b>: it leaves room for updates over WiFi. Press <b>Upload</b>. The splash screen shows <code>v{{VERSION}}</code>.</p>
+        <p>You need the cable only this once: later versions install over WiFi (Settings → WiFi → Update).</p>
         <p>WT32-SC01 Plus: board <b>ESP32S3 Dev Module</b>, and <code>#define BOARD_WT32_SC01_PLUS</code> at the top of <code>ShifraBot.ino</code>.</p>
       </li>
       <li>
@@ -198,7 +199,11 @@
       <dt>The upload fails</dt>
       <dd>Check the board (ESP32 Dev Module) and the port, close other programs that use the port, and try again. Switch the battery off if you have one.</dd>
       <dt>The IDE says the sketch is too big</dt>
-      <dd><i>Tools → Partition Scheme → Huge APP (3MB No OTA/1MB SPIFFS)</i>.</dd>
+      <dd>Choose <i>Tools → Partition Scheme → Minimal SPIFFS (1.9MB APP with OTA/190KB SPIFFS)</i>. Not <i>Huge APP (No OTA)</i>: with it the robot can only be updated by cable.</dd>
+      <dt>How do I update the robot later?</dt>
+      <dd>On the robot: tap a cheek 3 times → Settings → WiFi → <b>Update</b>. When a new version is on GitHub, the robot shows <b>Install</b>; it installs it only if it is signed by the maker, and keeps the old one if anything goes wrong. You can also upload from the Arduino IDE or a browser with the code the robot shows. <a href="https://github.com/OWNER/shifrabot/blob/main/firmware/UPDATE.md">Update guide</a>.</dd>
+      <dt>The USB port of my board is broken</dt>
+      <dd>Upload once through the board's serial pins with a 3.3 V USB-to-serial adapter (TX, RX, GND and IO0), then update over WiFi: <a href="https://github.com/OWNER/shifrabot/blob/main/firmware/UPDATE.md">Update guide</a>, part A.</dd>
       <dt>The app doesn't find <code>shifrabot.local</code></dt>
       <dd>Type the robot's IP address instead: it shows it in Settings → WiFi. The computer and the robot must be on the same network.</dd>
       <dt>The online version can't connect to my robot</dt>

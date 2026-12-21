@@ -148,12 +148,13 @@
       </li>
       <li>
         <h3>حمّل الفيرموير</h3>
-        <p>حمّل <a href="https://github.com/OWNER/shifrabot/releases/latest">آخر إصدار</a> وانسخ مجلد <code>firmware/ShifraBot</code> كاملاً، ففيه 11 ملفاً تُفتح كتبويبات. ثم افتح <code>ShifraBot.ino</code>.</p>
+        <p>حمّل <a href="https://github.com/OWNER/shifrabot/releases/latest">آخر إصدار</a> وانسخ مجلد <code>firmware/ShifraBot</code> كاملاً، ففيه 15 ملفاً تُفتح كتبويبات. ثم افتح <code>ShifraBot.ino</code>.</p>
         <p>اختياري: ضع بيانات شبكتك في ملف <code>wifi_secrets.h</code> بجانبه، وفيه <code class="ltr">#define WIFI_SSID "…"</code> و<code class="ltr">#define WIFI_PASS "…"</code>.</p>
       </li>
       <li>
         <h3>ارفع الفيرموير</h3>
-        <p>وصّل اللوحة بكابل USB-C. اختر اللوحة <b>ESP32 Dev Module</b> ومنفذها، ثم اضغط <b>Upload</b>. تظهر <code class="ltr">v{{VERSION}}</code> على شاشة البداية.</p>
+        <p>وصّل اللوحة بكابل USB-C. اختر اللوحة <b>ESP32 Dev Module</b> ومنفذها، واختر <b class="ltr">Tools → Partition Scheme → Minimal SPIFFS (1.9MB APP with OTA/190KB SPIFFS)</b>، فهذا يترك مكاناً للتحديث عبر WiFi. ثم اضغط <b>Upload</b>. تظهر <code class="ltr">v{{VERSION}}</code> على شاشة البداية.</p>
+        <p>تحتاج الكابل هذه المرة فقط: الإصدارات القادمة تُثبَّت عبر WiFi (الإعدادات ← WiFi ← Update).</p>
         <p>لوحة WT32-SC01 Plus: اختر <b>ESP32S3 Dev Module</b>، واكتب <code class="ltr">#define BOARD_WT32_SC01_PLUS</code> في أعلى <code>ShifraBot.ino</code>.</p>
       </li>
       <li>
@@ -198,7 +199,11 @@
       <dt>فشل رفع الفيرموير</dt>
       <dd>تأكّد من اللوحة (ESP32 Dev Module) والمنفذ، وأغلق البرامج الأخرى التي تستخدم المنفذ، ثم أعد المحاولة. وأطفئ البطارية إن وُجدت.</dd>
       <dt>يقول البرنامج إن الحجم كبير جداً</dt>
-      <dd><i class="ltr">Tools → Partition Scheme → Huge APP (3MB No OTA/1MB SPIFFS)</i></dd>
+      <dd>اختر <i class="ltr">Tools → Partition Scheme → Minimal SPIFFS (1.9MB APP with OTA/190KB SPIFFS)</i>. لا تختر <i class="ltr">Huge APP (No OTA)</i>: معه لا يمكن تحديث الروبوت إلا بالكابل.</dd>
+      <dt>كيف أحدّث الروبوت لاحقاً؟</dt>
+      <dd>على الروبوت: المس الخد 3 مرات ← الإعدادات ← WiFi ← <b>Update</b>. عندما يكون هناك إصدار جديد على GitHub يظهر زر <b>Install</b>، ولا يثبّته الروبوت إلا إذا كان موقّعاً من صانعه، ويُبقي الإصدار القديم إذا حدث أي خطأ. ويمكنك أيضاً الرفع من Arduino IDE أو من المتصفح بالرمز الذي يظهر على شاشة الروبوت. <a href="https://github.com/OWNER/shifrabot/blob/main/firmware/UPDATE.md">دليل التحديث</a> (بالإنجليزية).</dd>
+      <dt>منفذ USB في لوحتي معطّل</dt>
+      <dd>ارفع الفيرموير مرة واحدة عبر منافذ الاتصال التسلسلي في اللوحة بمحوّل USB إلى Serial بجهد 3.3 فولت (TX وRX وGND وIO0)، ثم حدّث عبر WiFi: <a href="https://github.com/OWNER/shifrabot/blob/main/firmware/UPDATE.md">دليل التحديث</a>، الجزء A.</dd>
       <dt>التطبيق لا يجد <code>shifrabot.local</code></dt>
       <dd>اكتب عنوان IP الخاص بالروبوت بدلاً منه، وتجده في Settings ← WiFi. ويجب أن يكون الحاسوب والروبوت على الشبكة نفسها.</dd>
       <dt>النسخة على الإنترنت لا تتصل بروبوتي</dt>

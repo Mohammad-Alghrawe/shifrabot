@@ -13,3 +13,11 @@ Thumbs.db
 # Your WiFi name and password for the firmware: never commit them
 firmware/ShifraBot/wifi_secrets.h
 firmware/test/shots/
+
+# Signed firmware for GitHub Releases (tools/fw-release.js sign): upload to the release, never commit
+dist/
+# Private keys: the firmware signing key lives in ~/.shifrabot/, never in the repo
+*.pem
+*.key
+# Arduino IDE "Export Compiled Binary" output
+firmware/ShifraBot/build/

@@ -21,7 +21,7 @@ heads = [m for m in fn.finditer(s) if m.group(2) not in ('if', 'while', 'for', '
 k = next(fn.finditer(s)).start()          # before the first function, whatever its name (setup included)
 s = '#include <Arduino.h>\n' + s[:k] + ''.join(m.group(1) + ';\n' for m in heads) + s[k:]
 s += '''
-SerialT Serial; EspT ESP; WiFiT WiFi; MDNST MDNS;
+SerialT Serial; EspT ESP; WiFiT WiFi; MDNST MDNS; ArduinoOTAClass ArduinoOTA; UpdateClass Update;
 StubTouch stubTouch;
 #include "fonts/FreeSans9pt7b.h"
 #include "fonts/FreeSans12pt7b.h"

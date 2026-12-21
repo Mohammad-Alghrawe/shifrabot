@@ -7,6 +7,7 @@
 const Btn B_NETS   = {20, 262, 140, 48};
 const Btn B_FORGET = {170, 262, 140, 48};
 const Btn B_BACK   = {320, 262, 140, 48};
+const Btn B_UPDATE = {368, 8, 102, 38};    // the UPDATE screen (ota.ino): online and local updates
 const Btn B_RESCAN = {20, 266, 210, 46};
 const Btn B_LBACK  = {250, 266, 210, 46};
 const int MAX_NETS = 5;
@@ -48,12 +49,14 @@ void drawWifiInfoLines() {
 
 void openWifiInfo() {
   screen = WIFI_INFO;
+  lastActivity = millis();
   drawTitle("WiFi");
   drawWifiInfoLines();
   tft.setFont(&fonts::FreeSansBold12pt7b);
   drawButton(B_NETS, "Networks", true);
   drawButton(B_FORGET, "Forget", false);
   drawButton(B_BACK, "Back", false);
+  drawButton(B_UPDATE, updAvailable() ? "Update!" : "Update", updAvailable());
   wifiInfoNext = millis() + 1000;
 }
 
@@ -214,6 +217,7 @@ void connectFromScreen(const String& ssid, const String& pass) {
 
 void wifiInfoTap(int x, int y) {
   if (hit(B_NETS, x, y)) openWifiList();
+  else if (hit(B_UPDATE, x, y)) otaOpen();
   else if (hit(B_FORGET, x, y)) {
     prefs.begin("shifra", false);
     prefs.remove("wssid"); prefs.remove("wpass");

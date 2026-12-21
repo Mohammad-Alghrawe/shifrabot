@@ -134,6 +134,7 @@ void handleTouch(uint32_t now) {
         case QUIZ_SETUP:  quizSetupTap(pressX, pressY); break;
         case FOCUS_SETUP: focusSetupTap(pressX, pressY); break;
         case CHEAT:       cheatTap(pressX, pressY); break;
+        case UPDATE: case UPDATE_ASK: otaTap(pressX, pressY); break;
       }
     }
   }
