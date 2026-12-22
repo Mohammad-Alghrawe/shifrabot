@@ -34,39 +34,45 @@ USB-to-serial chip to these same pins, so an external **USB-to-serial adapter** 
   A 5 V-logic adapter can damage the ESP32.
 - 4–5 thin wires, a soldering iron, a multimeter, and one extra wire for **IO0** (download mode).
 
-**WT32-SC01** (ESP32-WROVER-B, the default board in `ShifraBot.ino`) has no separate debug header. Solder to
-the castellated pads on the edge of the metal **ESP32-WROVER-B module**. Pin numbers from the module's
-datasheet, seen from the top with the antenna up: pin 1 top-left, 1–14 down the left side, 15–24 along the
-bottom, 25–38 up the right side.
+**WT32-SC01** (ESP32-WROVER-B, the default board in `ShifraBot.ino`) has no separate debug header, but its
+2 × 20 expansion header (2 mm pitch, on the back) carries almost everything. The board has it twice, once upright
+and once sideways, with the same 40 pins. Pin numbers from the WT32-SC01 datasheet: odd pins 1–39 in one row,
+even pins 2–40 in the other.
 
-| Module pad | Signal | Goes to |
+| Signal | Header pin | Goes to |
 |---|---|---|
-| 1, 15 or 38 | GND | adapter **GND** |
-| 34 | RXD0 (GPIO3) | adapter **TX** |
-| 35 | TXD0 (GPIO1) | adapter **RX** |
-| 25 | IO0 (GPIO0) | **GND only while you reset** (download mode) |
-| 3 | EN (reset) | not needed: use the board's **RST** button |
+| +5V | 1, 2, 39 or 40 | adapter **5V** (power, see below) |
+| GND | 5, 6, 7, 8, 33, 34, 35 or 36 | adapter **GND** |
+| TXD (TXD0, GPIO1) | **21** | adapter **RX** |
+| IO0 (`IO0/I2S_MCLK`) | **24** | **GND only while you reset** (download mode) |
+| ESP32_EN (reset) | **18** | not needed: use the board's **RST** button (or touch pin 18 to GND for a moment) |
+| **RXD0 (GPIO3)** | **not on the header** | adapter **TX**: solder one wire to **pad 34** of the ESP32-WROVER-B module |
 
-If your board's 2 × 20 expansion header carries TXD, RXD and IO0 (*Figure 4* of the WT32-SC01 datasheet for
-your revision), use those header pins instead: they are the same signals.
+RXD0 is the only signal you have to take from the module itself: its castellated edge pad **34**, seen from the
+top with the antenna up, is on the right side, the 10th pad from the bottom (pins 25–38 run up the right side;
+pad 35 next to it is TXD0, pad 38 at the top is GND).
+
+Before you connect anything, check with the multimeter (board unplugged): the header's GND pins beep against the
+USB-C shell, and pin 21 beeps against module pad 35 (TXD0). If they don't, your board revision differs: stop and
+compare with its datasheet.
 
 **WT32-SC01 Plus** (ESP32-S3) has a 7-pin **debug header** (MX1.25) for this: 1 = +5V, 2 = +3.3V (reference
 only, not an input), 3 = TXD0, 4 = RXD0, 5 = EN, 6 = BOOT (GPIO0), 7 = GND. TXD0 → adapter RX, RXD0 → adapter TX,
 GND → GND, BOOT → GND while you reset.
 
 ```
- USB-to-serial (3.3 V)              ShifraBot board
+ USB-to-serial (3.3 V)              WT32-SC01
  ┌─────────────┐
- │         GND ├──────────────────── GND
- │          TX ├──────────────────── RXD0  (GPIO3)     TX goes to RX,
- │          RX ├──────────────────── TXD0  (GPIO1)     RX goes to TX
- │          5V ├──────────────────── 5V pad            (power, see below)
+ │         GND ├──────────────────── GND         header pin 6 (or 5, 7, 8)
+ │          TX ├──────────────────── RXD0        module pad 34 (soldered)   TX goes to RX,
+ │          RX ├──────────────────── TXD0        header pin 21              RX goes to TX
+ │          5V ├──────────────────── +5V         header pin 2 (or 1, 39, 40)
  └─────────────┘
-                     extra wire:     IO0 (GPIO0) ── to GND only while you reset into download mode
+                     extra wire:     IO0         header pin 24 ── to GND only while you reset
 ```
 
 **Power**
-- Feed the board through its **5V and GND pads**: from the adapter's **5V** pin (it comes from your computer's
+- Feed the board through **+5V and GND** (header or pads): from the adapter's **5V** pin (it comes from your computer's
   USB, enough for the board) or from the battery module of the advanced build. **Never both at once.**
 - Not from the adapter's 3.3V pin: most adapters cannot give the ~200 mA the screen needs.
 - Check with a multimeter that nothing is shorted **before** you plug the adapter in.
@@ -147,6 +153,8 @@ node tools/fw-release.js keygen
 ```
 - It asks for a **passphrase** (use one), writes the **private** key to `~/.shifrabot/fw-signing-key.pem`
   (`C:\Users\<you>\.shifrabot\` on Windows) and the **public** key to `firmware/ShifraBot/fw_pubkey.h`.
+- Made the key without a passphrase? Add one: `node tools/fw-release.js protect` (the key and its id stay the
+  same, so nothing changes on the robots).
 - **Back up the private key** (USB stick, password manager). If you lose it, robots can't be updated online any
   more until they get a firmware with a new key by wire or local upload.
 - **Never** commit it, email it or put it in GitHub (not even in Actions secrets): whoever has it can update every

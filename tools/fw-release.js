@@ -2,6 +2,7 @@
 // ShifraBot — signs firmware for online updates (GitHub Releases). No npm packages: Node's own crypto.
 //
 //   node tools/fw-release.js keygen                      once: makes the signing key (kept OFF the repo)
+//   node tools/fw-release.js protect                     adds (or changes) the passphrase of that key
 //   node tools/fw-release.js sign --board wt32-sc01 --bin <ShifraBot.ino.bin> [--notes "..."]
 //   node tools/fw-release.js verify dist/shifrabot-fw-wt32-sc01.json
 //
@@ -117,6 +118,8 @@ function fwVersionInSketch() {
   return m && m[1];
 }
 
+const VISIBLE = process.argv.includes('--visible');   // fallback if the hidden input doesn't work in a console
+
 module.exports = { BOARDS, MAX_SIZE, checkFields, signedText, compareVersions, keyId, checkImage, makeManifest,
                    verifyManifest, pubkeyHeader, readPubkeyFromHeader };
 
@@ -131,9 +134,16 @@ function args(argv) {
 }
 
 let pipedLines = null;            // passphrases piped in (not a terminal): one per line
+let visibleRl = null;             // --visible: plain line input, the console shows what you type
 function askHidden(question) {   // a passphrase prompt that does not echo
   return new Promise(resolve => {
     const stdin = process.stdin;
+    if (VISIBLE && stdin.isTTY) {
+      if (!visibleRl) visibleRl = require('readline').createInterface({ input: stdin, terminal: false });
+      process.stdout.write(question);
+      visibleRl.once('line', l => resolve(l.replace(/\r$/, '')));
+      return;
+    }
     process.stdout.write(question);
     if (!stdin.isTTY) {
       if (pipedLines) { process.stdout.write('\n'); return resolve(pipedLines.shift() || ''); }
@@ -142,15 +152,42 @@ function askHidden(question) {   // a passphrase prompt that does not echo
       return;
     }
     stdin.setRawMode(true); stdin.resume(); stdin.setEncoding('utf8');
+    // In raw mode Enter is '\r' on every system. A lone '\n' is left over from the Enter that started the command
+    // (Windows sends "\r\n"): ignore it, or it would answer the question before you type. Pasted text arrives as one
+    // chunk, so every character is handled on its own.
+    // Some Windows consoles also deliver the Enter that started the command (or ended the previous question) a
+    // moment later: whatever arrives in the first 400 ms is thrown away, nobody types that fast after a question.
     let s = '';
-    const on = ch => {
-      if (ch === '\r' || ch === '\n' || ch === '\u0004') { stdin.setRawMode(false); stdin.pause(); stdin.removeListener('data', on); process.stdout.write('\n'); resolve(s); }
-      else if (ch === '\u0003') process.exit(1);
-      else if (ch === '\u007f' || ch === '\b') s = s.slice(0, -1);
-      else s += ch;
+    const t0 = Date.now();
+    const on = chunk => {
+      if (Date.now() - t0 < 400) return;
+      for (const ch of chunk) {
+        if (ch === '\n') continue;
+        if (ch === '\r' || ch === '\u0004') {
+          stdin.setRawMode(false); stdin.pause(); stdin.removeListener('data', on);
+          process.stdout.write('\n'); resolve(s); return;
+        }
+        if (ch === '\u0003') { stdin.setRawMode(false); process.stdout.write('\n'); process.exit(1); }
+        if (ch === '\u007f' || ch === '\b') { if (s) { s = s.slice(0, -1); process.stdout.write('\b \b'); } continue; }
+        if (ch >= ' ') { s += ch; process.stdout.write('*'); }
+      }
     };
     stdin.on('data', on);
   });
+}
+
+async function askNewPassphrase() {
+  console.log(VISIBLE ? '(--visible: what you type is shown; run "cls" afterwards)' : '(you see a * for each character you type; Enter when done. No * at all? Use --visible)');
+  const pass = await askHidden('Passphrase for the private key: ');
+  if (!pass) {
+    const ok = await askHidden('No passphrase: anyone who copies the file can sign updates. Type YES to continue without one: ');
+    if (ok !== 'YES') throw new Error('stopped: run it again and type a passphrase');
+    return '';
+  }
+  if (pass.length < 10) throw new Error('use at least 10 characters');
+  const again = await askHidden('Same passphrase again: ');
+  if (again !== pass) throw new Error('the passphrases differ');
+  return pass;
 }
 
 async function loadPrivateKey(file) {
@@ -168,8 +205,7 @@ async function main() {
     const keyFile = a.key || DEFAULT_KEY;
     if (fs.existsSync(keyFile)) throw new Error(keyFile + ' exists. A new key means robots with the old firmware can no longer update online: delete it yourself if you are sure.');
     if (path.resolve(keyFile).startsWith(ROOT + path.sep)) throw new Error('the private key must not be inside the repo folder');
-    let pass = a['no-passphrase'] ? '' : await askHidden('Passphrase for the private key (empty = none): ');
-    if (pass) { const again = await askHidden('Same passphrase again: '); if (again !== pass) throw new Error('the passphrases differ'); }
+    const pass = a['no-passphrase'] ? '' : await askNewPassphrase();
     const { publicKey, privateKey } = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' });
     const pem = pass ? privateKey.export({ type: 'pkcs8', format: 'pem', cipher: 'aes-256-cbc', passphrase: pass })
                      : privateKey.export({ type: 'pkcs8', format: 'pem' });
@@ -179,6 +215,20 @@ async function main() {
     console.log('private key  ' + keyFile + '   <- back it up (USB stick), never commit it');
     console.log('public key   ' + path.relative(ROOT, PUBKEY_H) + '   key id ' + keyId(publicKey) + '   <- commit this one');
     console.log('Robots need firmware built with this fw_pubkey.h (upload once by wire or local OTA) to accept online updates.');
+    return;
+  }
+  if (cmd === 'protect') {                  // encrypt an existing key with a passphrase; the key itself (and its id) stay
+    const keyFile = a.key || DEFAULT_KEY;
+    const priv = await loadPrivateKey(keyFile);
+    console.log(fs.readFileSync(keyFile, 'utf8').includes('ENCRYPTED') ? 'The key has a passphrase. Choose the new one.' : 'The key has no passphrase yet.');
+    const pass = await askNewPassphrase();
+    if (!pass) throw new Error('no passphrase given: nothing changed');
+    const pem = priv.export({ type: 'pkcs8', format: 'pem', cipher: 'aes-256-cbc', passphrase: pass });
+    crypto.createPrivateKey({ key: pem, passphrase: pass });                       // readable again before we replace it
+    fs.writeFileSync(keyFile + '.tmp', pem, { mode: 0o600 });
+    fs.renameSync(keyFile + '.tmp', keyFile);
+    console.log('protected   ' + keyFile + '   key id ' + keyId(crypto.createPublicKey(priv)) + ' (unchanged)');
+    console.log('Copy this file to your backup again: the old copy has no passphrase. Delete the old backup.');
     return;
   }
   if (cmd === 'sign') {
@@ -220,8 +270,9 @@ async function main() {
     console.log('OK  ' + m.board + ' v' + m.version + (bin ? '  (file checked)' : '  (manifest only)') + '  key ' + keyId(pub));
     return;
   }
-  console.log('usage: node tools/fw-release.js keygen | sign --board B --bin F [--notes T] | verify MANIFEST [BIN]');
+  console.log('usage: node tools/fw-release.js keygen | protect | sign --board B --bin F [--notes T] | verify MANIFEST [BIN]');
   process.exitCode = 1;
 }
 
-if (require.main === module) main().catch(e => { console.error('✗ ' + e.message); process.exit(1); });
+if (require.main === module) main().catch(e => { console.error('✗ ' + e.message); process.exitCode = 1; })
+  .finally(() => { if (visibleRl) visibleRl.close(); });   // --visible keeps the input open otherwise
