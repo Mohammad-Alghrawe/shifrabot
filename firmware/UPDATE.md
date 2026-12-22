@@ -30,7 +30,7 @@ The ESP32 can always be flashed through its first serial port (UART0). The board
 USB-to-serial chip to these same pins, so an external **USB-to-serial adapter** does the same job.
 
 **You need**
-- A **USB-to-serial adapter with 3.3 V logic**: CP2102, CH340G/CH340C, FT232RL (jumper set to 3.3 V).
+- A **USB-to-serial adapter with 3.3 V logic**: CP2102, CH340G/CH340C, FT232RL (jumper set to **3.3V**).
   A 5 V-logic adapter can damage the ESP32.
 - 4–5 thin wires, a soldering iron, a multimeter, and one extra wire for **IO0** (download mode).
 
@@ -41,20 +41,21 @@ even pins 2–40 in the other.
 
 | Signal | Header pin | Goes to |
 |---|---|---|
-| +5V | 1, 2, 39 or 40 | adapter **5V** (power, see below) |
+| +5V | 1, 2, 39 or 40 | 5 V power: the adapter's **5V** hole/pad (not its VCC pin) or a USB charger, see *Power* |
 | GND | 5, 6, 7, 8, 33, 34, 35 or 36 | adapter **GND** |
 | TXD (TXD0, GPIO1) | **21** | adapter **RX** |
 | IO0 (`IO0/I2S_MCLK`) | **24** | **GND only while you reset** (download mode) |
 | ESP32_EN (reset) | **18** | not needed: use the board's **RST** button (or touch pin 18 to GND for a moment) |
 | **RXD0 (GPIO3)** | **not on the header** | adapter **TX**: solder one wire to **pad 34** of the ESP32-WROVER-B module |
 
-RXD0 is the only signal you have to take from the module itself: its castellated edge pad **34**, seen from the
-top with the antenna up, is on the right side, the 10th pad from the bottom (pins 25–38 run up the right side;
-pad 35 next to it is TXD0, pad 38 at the top is GND).
+RXD0 is the only signal you have to take from the module itself. With the antenna up, count the castellated
+pads on the module's **right edge from the top**: 1 GND, 2 IO23, 3 IO22, 4 **TXD0**, 5 **RXD0**. Solder the
+adapter's TX wire to the **5th pad** (pad 34 in the datasheet). Pad 4 (TXD0) is the same signal as header pin 21.
 
 Before you connect anything, check with the multimeter (board unplugged): the header's GND pins beep against the
-USB-C shell, and pin 21 beeps against module pad 35 (TXD0). If they don't, your board revision differs: stop and
-compare with its datasheet.
+USB-C shell, pin 21 beeps against the 4th pad (TXD0), your wire beeps against the 5th pad and **not** against the
+4th or 6th (the pads are 1.27 mm apart: a solder bridge is easy). If pin 21 doesn't beep with the 4th pad, your
+board revision differs: stop and compare with its datasheet.
 
 **WT32-SC01 Plus** (ESP32-S3) has a 7-pin **debug header** (MX1.25) for this: 1 = +5V, 2 = +3.3V (reference
 only, not an input), 3 = TXD0, 4 = RXD0, 5 = EN, 6 = BOOT (GPIO0), 7 = GND. TXD0 → adapter RX, RXD0 → adapter TX,
@@ -66,19 +67,28 @@ GND → GND, BOOT → GND while you reset.
  │         GND ├──────────────────── GND         header pin 6 (or 5, 7, 8)
  │          TX ├──────────────────── RXD0        module pad 34 (soldered)   TX goes to RX,
  │          RX ├──────────────────── TXD0        header pin 21              RX goes to TX
- │          5V ├──────────────────── +5V         header pin 2 (or 1, 39, 40)
+ │  5V (hole)  ├──────────────────── +5V         header pin 2 (or 1, 39, 40)   not the VCC pin!
  └─────────────┘
                      extra wire:     IO0         header pin 24 ── to GND only while you reset
 ```
 
-**Power**
-- Feed the board through **+5V and GND** (header or pads): from the adapter's **5V** pin (it comes from your computer's
-  USB, enough for the board) or from the battery module of the advanced build. **Never both at once.**
-- Not from the adapter's 3.3V pin: most adapters cannot give the ~200 mA the screen needs.
-- Check with a multimeter that nothing is shorted **before** you plug the adapter in.
+**Power** (this is where most uploads fail)
+- The board needs **5 V on +5V** (pin 2). Its regulator makes 3.3 V from that; with less, the ESP32 still talks to
+  the PC but **can't write its flash** (`MD5 of file does not match data in flash`).
+- On FT232RL-style adapters the voltage jumper sets **both** the VCC pin **and** the signal level of TX/RX:
+  jumper on 5V gives 5 V on VCC but also 5 V signals, too high for the ESP32; jumper on 3.3V gives safe signals
+  but only 3.3 V (and ~50 mA) on VCC, too little to power the board. So: **jumper on 3.3V, and leave the VCC
+  pin unconnected.**
+- Take the 5 V from the adapter's **5V hole/pad** (it comes straight from USB, whatever the jumper says; on the
+  red FT232RL boards it's in the row of holes along the long edge), from a **USB phone charger** on pin 2 / pin 6,
+  or from the battery module of the advanced build. **Only one source at a time.** If the board's own USB-C port
+  still takes power, a charger there works too.
+- Keep **GND** connected between the adapter and the board in every case.
+- Before you upload, measure pin 2 against GND: **4.8–5.1 V**. Check that nothing is shorted before you plug in.
 
 **Upload**
-1. Tools as in A1 (board, **Minimal SPIFFS**), **Upload Speed 115200** (wires are slower than a cable), and the
+1. Tools as in A1 (board, **Minimal SPIFFS**), **Upload Speed 115200** (the IDE may be on 921600: too fast for
+   wires), **Flash Mode DIO**, **Flash Frequency 40MHz**, and the
    adapter's port (`COM…` on Windows, `/dev/ttyUSB0` or `/dev/cu.usbserial…` on Linux/macOS).
 2. Download mode: connect **IO0 to GND**, press and release **RST**, then free IO0 (or leave it until the upload
    has started).
@@ -92,6 +102,8 @@ every update step there.
 | Message | Check |
 |---|---|
 | `Failed to connect to ESP32: No serial data received` | TX and RX swapped? GND connected? IO0 on GND **during** the reset? |
+| `Download mode successfully detected, but getting no sync reply: The serial TX path seems to be down` | The board → PC direction works, the PC → board one doesn't: the adapter's **TX → 5th pad (RXD0)** wire. Wrong pad (count from the top), a bad joint, or a USB-C cable still in the board (its own USB chip then holds RXD0) |
+| `MD5 of file does not match data in flash!` | The data arrives but the flash doesn't keep it: **power** (pin 2 below 4.8 V, e.g. fed from the adapter's VCC at 3.3 V: see *Power*) or **Upload Speed** too high (921600). Use 115200, DIO, 40MHz. A failed try can't brick the board: IO0 + reset always gets you back in |
 | `Wrong boot mode` | IO0 was not low during the reset: repeat step 2 |
 | `Invalid head of packet`, random errors | Upload Speed 115200, shorter wires |
 | Still nothing, wiring checked | The board's own USB-to-serial chip is wired to RXD0 too and may hold the line. Unplug the board's USB cable completely. If it still fails, that chip's TX pin must be separated from RXD0 (cut the trace or lift the pin): ask someone with the schematic of your board revision before cutting anything |

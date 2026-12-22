@@ -35,7 +35,10 @@ int main() {
   CHECK(ArduinoOTA.running, "the IDE port listens during the window");
   CHECK(codeOk(otaCode), "6-letter code without 0/O/1/I: " << otaCode);
   CHECK(ArduinoOTA.password == otaCode, "the IDE uses the code on the screen");
-  CHECK(upd.state == UPD_NOKEY, "no update key in this build: online off");
+  if (strstr(FW_PUBKEY_PEM, "BEGIN PUBLIC KEY"))      // with the maker's key: the simulator has no internet
+    CHECK(upd.state == UPD_FAILED && strstr(upd.msg, "WiFi"), "with a key but no internet: says it needs WiFi (" << upd.msg << ")");
+  else
+    CHECK(upd.state == UPD_NOKEY, "no update key in this build: online off");
   std::string code1 = otaCode;
   shot("302_update_nokey");
 

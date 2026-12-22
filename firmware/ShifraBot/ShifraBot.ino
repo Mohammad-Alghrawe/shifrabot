@@ -91,6 +91,17 @@
 #define UPDATE_CHECK_HOURS 24             // look for a new version this often (0 = only with "Check now")
 #endif
 
+// Tools -> Partition Scheme: the firmware (~1.5 MB) needs two app slots of 1.9 MB for updates over WiFi.
+// The ESP32 core tells us the scheme (-DARDUINO_PARTITION_<name>): stop here with a clear message, instead of
+// "Sketch too big" (Default, 1.25 MB) or a robot that can never update (Huge APP / No OTA, one slot).
+#if defined(ARDUINO_PARTITION_default) || defined(ARDUINO_PARTITION_default_ffat) || defined(ARDUINO_PARTITION_minimal) || \
+    defined(ARDUINO_PARTITION_zigbee_zczr)
+#error "Tools -> Partition Scheme -> Minimal SPIFFS (1.9MB APP with OTA/190KB SPIFFS). The chosen scheme is too small for ShifraBot."
+#elif defined(ARDUINO_PARTITION_huge_app) || defined(ARDUINO_PARTITION_no_ota) || defined(ARDUINO_PARTITION_noota_3g) || \
+      defined(ARDUINO_PARTITION_noota_ffat) || defined(ARDUINO_PARTITION_noota_3gffat)
+#error "Tools -> Partition Scheme -> Minimal SPIFFS (1.9MB APP with OTA/190KB SPIFFS). The chosen scheme has no room for updates over WiFi."
+#endif
+
 #if !defined(ESP_ARDUINO_VERSION) || ESP_ARDUINO_VERSION < ESP_ARDUINO_VERSION_VAL(3, 1, 0)
 #error "ShifraBot needs the ESP32 boards 3.1 or newer: Tools -> Board -> Boards Manager -> esp32 by Espressif"
 #endif
