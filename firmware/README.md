@@ -54,7 +54,9 @@ On the robot: **Settings → WiFi → Update**. Full guide, wiring and error mes
   (`New v1.2.0!`) and as **Install** on the UPDATE screen. It installs only after two taps on the robot, and only
   if it is signed with the maker's key (`fw_pubkey.h`), newer than the running one and made for this board.
 - **Local:** from the Arduino IDE (network port `shifrabot at …`) or a browser (`http://shifrabot.local`), while
-  the UPDATE screen is open (10 minutes), with the 6-letter code it shows.
+  the UPDATE screen is open (10 minutes), with the 6-letter code it shows. The IDE way needs a firewall rule on
+  the PC for `espota.exe` (the robot connects back to the PC): [UPDATE.md](UPDATE.md), B2.1. The browser way
+  needs none.
 - **Safe to fail:** the new firmware goes into the other app slot; it is used only if it arrived whole and
   correct, and kept only after it ran for 60 seconds. If it crashes or is switched off before that, the old
   one starts again.

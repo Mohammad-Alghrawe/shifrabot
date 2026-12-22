@@ -35,6 +35,10 @@ The development history before the first public release is in [docs/HISTORY-0.x.
   manifests and 20 000 random changes. `firmware/test/ota_sim.cpp`: the UPDATE screen, codes, window and animation.
 - `.gitignore`: `dist/`, `*.pem`, `*.key`, the Arduino IDE's `build/` folder.
 - Build pages (English and Arabic): partition scheme, how to update later, what to do with a broken USB port.
+- `firmware/UPDATE.md` after the first real update (22 Dec): important notes; serial wiring and power for
+  FT232RL adapters (jumper on 3.3V, 5 V from the 5V pad, RXD0 = 5th pad from the top); the firewall rule the IDE
+  upload needs (Windows Defender, ESET: no fixed port); the IDE's error messages (`No response from device`,
+  missing *Hash* library, duplicate ArduinoOTA, slow builds); a `#error` for a wrong partition scheme.
 
 ### Security (audit of 18 December 2026)
 - App: a `?host=` link only fills in the robot's address; the student presses **Connect** (it used to connect by itself).

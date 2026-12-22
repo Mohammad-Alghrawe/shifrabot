@@ -13,6 +13,24 @@ Since firmware **1.1.0** the robot updates itself over WiFi. You need a cable, o
 | **C** | the maker | Publish a signed update on GitHub |
 | **D** | everyone | How the updates are protected, and what to do when something goes wrong |
 
+### Important notes (read these first)
+- **Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA/190KB SPIFFS)**, always, for every upload: by wire, from
+  the IDE over WiFi, and for every release. With *Default* the firmware doesn't fit; with *Huge APP* / *No OTA* it
+  can never update over WiFi. Since 1.1.0 the build stops with a clear `#error` if the scheme is wrong.
+- **Nothing listens for updates until you open the UPDATE screen on the robot** (Settings → WiFi → Update). Every
+  local upload needs that screen open and the **code it shows**; the code changes every time.
+- **The IDE upload over WiFi needs your PC's firewall to let the robot in.** The robot connects *back* to the PC
+  to fetch the firmware. Windows Firewall, ESET and other security suites block that by default: see **B2.1**.
+  The **browser upload (B3)** needs no firewall change.
+- **Give the robot a fixed IP** in your router (*DHCP reservation* for its MAC address). Firewall rules and the
+  browser address then stay valid. The robot's name on the network is `shifrabot.local` (`ROBOT_HOSTNAME`).
+- **Keep it powered while an update runs.** If power fails anyway, the old firmware starts: nothing breaks.
+- **Online updates install only firmware signed with the maker's key** (`fw_pubkey.h`). Your own builds go through
+  the local way (B2, B3).
+- **`wifi_secrets.h` stays on your computer** (`.gitignore`). Never show it in a screenshot: it holds your WiFi
+  password. Names from SHIFRA 0.x like `SHIFRA_HOSTNAME` are ignored since 1.0: use `ROBOT_HOSTNAME`.
+- **The first upload by wire is the only one.** After it, unsolder the wires: every later version goes over WiFi.
+
 ---
 
 ## A. Once, by wire
@@ -138,6 +156,32 @@ Everything starts on the robot: **tap a cheek 3 times → Settings → WiFi → 
 
 Keep **Partition Scheme: Minimal SPIFFS** for every upload.
 
+#### B2.1 Let the robot through your PC's firewall (once)
+How the IDE upload works: the IDE sends an invitation to the robot (UDP, port 3232), the robot checks the code
+(`Authenticating… OK`), then **the robot opens a connection back to your PC** (TCP, a **new random port every
+time**) to fetch the firmware. If the firewall blocks that, the IDE says `No response from device` right after
+`Authenticating… OK`, and the robot says *Connection failed*.
+
+**Quick test:** pause your firewall for 10 minutes and upload. If it works now, it's the firewall: set it up as
+below and switch the firewall back on (never leave it off).
+
+The program that needs the rule is the IDE's upload tool:
+```
+C:\Users\<you>\AppData\Local\Arduino15\packages\esp32\hardware\esp32\<version>\tools\espota.exe
+```
+`<version>` is the version of the esp32 boards (e.g. `4.0.0`). **When the boards update, the path changes: update
+the rule.**
+
+| Firewall | What to do |
+|---|---|
+| **Windows Defender Firewall** | Make your WiFi a **private** network (Settings → Network & Internet → Wi‑Fi → your network → *Private*). Windows Security → Firewall & network protection → *Allow an app through firewall* → *Allow another app* → `espota.exe` → tick **Private** only |
+| **ESET** (Security / Internet Security / Ultimate) | Set your network to **Privat** in ESET's network profiles. Then *Erweiterte Einstellungen* → search **Regeln** → *Bearbeiten* → *Hinzufügen*: **Allgemein**: Richtung *Eingehend*, Aktion *Zulassen*, Protokoll *TCP* · **Lokal**: Anwendung `espota.exe`, **Port empty** · **Remote**: IP of the robot (e.g. `192.168.1.107`), port empty |
+| Other suites (Norton, Kaspersky, Bitdefender …) | The same rule: allow **incoming TCP** for `espota.exe`, **any local port**, from the robot's IP |
+
+**Watch out:** the "unblock" button in ESET's *Fehlerbehebung für den Netzwerkzugriff* window makes a rule for
+**the one port** of that try (e.g. `Lokaler Port 42922`). The next upload uses another port and is blocked again.
+Open that rule and **empty the local port**.
+
 ### B3. Local, from a browser (no network port needed)
 1. Arduino IDE: **Sketch → Export Compiled Binary**. The files go to `firmware/ShifraBot/build/…/`.
 2. Open the UPDATE screen on the robot, then **http://shifrabot.local** (or the `http://192.168…` address it
@@ -244,6 +288,17 @@ Local uploads (B2, B3) are **not** signed: they are for the person standing at t
 | *Wrong code (n of 5)* | Type the code shown on the robot. After 5 the window closes; open it again for a new code |
 | *Update undone* | The new firmware didn't start; the old one runs again. Report it |
 | Frozen on a new version | Unplug and plug in again: if 60 seconds hadn't passed, the old firmware comes back |
+| *Connection failed: the old firmware still runs* (IDE upload) | The robot couldn't connect back to the PC: firewall, see **B2.1** |
+
+| The Arduino IDE says | Meaning / what to do |
+|---|---|
+| `Partition Scheme -> Minimal SPIFFS … too small` / `… no room for updates over WiFi` | Tools → Partition Scheme → **Minimal SPIFFS** |
+| `Sketch too big … Maximum is 1310720 bytes` (firmware before 1.1.0's check) | The same: Minimal SPIFFS, then the maximum is 1966080 bytes |
+| `Authenticating (PBKDF2-HMAC-SHA256)... OK` then `No response from device` | Firewall on the PC: **B2.1** (quick test: pause it for 10 minutes) |
+| No network port *shifrabot at …* in Tools → Port | UPDATE screen not open, PC and robot on different networks, or the network blocks mDNS: use the browser (B3) |
+| `undefined reference to SHA2Builder::…`, `HMACBuilder::…`, `PBKDF2_HMACBuilder::…` | The IDE's saved build is damaged and left out the ESP32's *Hash* library. Close the IDE, delete `C:\Users\<you>\AppData\Local\arduino\sketches\` (all of it is rebuilt), open the IDE, build again |
+| `Multiple libraries were found for "ArduinoOTA.h"` | An old ArduinoOTA in `Documents\Arduino\libraries\`. Delete that folder: the ESP32 boards bring their own |
+| Builds take minutes every time | Antivirus scanning every build file. Exclude `…\AppData\Local\Arduino15\*`, `…\AppData\Local\arduino\*` and `…\AppData\Local\Temp\arduino\*` (ESET: *Leistungsausschlüsse*; Windows Defender: *Exclusions*). Don't change Tools settings between builds: each change rebuilds everything |
 
 A firmware that starts but has a bug in WiFi or in the UPDATE screen can't be fixed over WiFi, because the
 update code lives in the firmware. Then do part A again.
