@@ -142,7 +142,7 @@ static_assert(offsetof(Face, effect) == 22,     "effect must be the last byte");
 #define FX_GLITCH  0x08   // glitch noise (hacker look)
 #define FX_DENIED  0x10   // ACCESS DENIED in the mouth (hacker look)
 
-#define FW_VERSION    "1.1.1"
+#define FW_VERSION    "1.1.0"
 #define FW_BUILD      "2026-12-21"
 #define PROTO_VERSION 1
 #define WS_PORT       81
