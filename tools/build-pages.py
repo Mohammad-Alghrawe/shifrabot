@@ -177,7 +177,7 @@ def main():
         if re.search(r'shifrabot\.com', s, re.I):
             fail('%s: links to shifrabot.com, a domain we do not own. Use relative links or the GitHub Pages address' % f)
         # app index: inline scripts would be blocked by the CSP
-        for m in re.finditer(r'<script\b([^>]*)>(.*?)</script>', s, re.I | re.S):
+        for m in re.finditer(r'<script\b([^>]*)>(.*?)</script\b[^>]*>', s, re.I | re.S):
             if 'src' not in m.group(1).lower() and m.group(2).strip():
                 fail('%s: inline <script> (blocked by the CSP)' % f)
     if not missing:

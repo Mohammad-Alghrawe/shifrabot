@@ -69,8 +69,10 @@
         if (fm && fm[1] === 'wildcard') { out += fm[2].trim().split(/\s+/).map(function (p) { return glob(p, names); }).join(' ').trim(); continue; }
         if (fm && fm[1] === 'patsubst') {
           var pa = fm[2].split(','), from = (pa[0] || '').trim(), to = (pa[1] || '').trim(), list = (pa.slice(2).join(',') || '').trim().split(/\s+/);
-          var fp = from.split('%');
-          out += list.map(function (w) { return w.indexOf(fp[0]) === 0 && w.slice(w.length - (fp[1] || '').length) === (fp[1] || '') && w.length >= fp[0].length + (fp[1] || '').length ? to.replace('%', w.slice(fp[0].length, w.length - (fp[1] || '').length)) : w; }).join(' ');
+          // like GNU make: only the first % of the replacement stands for the stem, and the stem is plain text ($& is not special)
+          var fp = from.split('%'), pct = to.indexOf('%');
+          var put = function (stem) { return pct < 0 ? to : to.slice(0, pct) + stem + to.slice(pct + 1); };
+          out += list.map(function (w) { return w.indexOf(fp[0]) === 0 && w.slice(w.length - (fp[1] || '').length) === (fp[1] || '') && w.length >= fp[0].length + (fp[1] || '').length ? put(w.slice(fp[0].length, w.length - (fp[1] || '').length)) : w; }).join(' ');
           continue;
         }
         if (fm && (fm[1] === 'addprefix' || fm[1] === 'addsuffix')) { var ap = fm[2].split(','), x = ap[0].trim(); out += ap.slice(1).join(',').trim().split(/\s+/).filter(Boolean).map(function (w) { return fm[1] === 'addprefix' ? x + w : w + x; }).join(' '); continue; }

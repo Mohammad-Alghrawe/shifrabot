@@ -3,6 +3,12 @@
 All notable changes to ShifraBot (app and firmware, released together with one version number).
 The development history before the first public release is in [docs/HISTORY-0.x.md](docs/HISTORY-0.x.md).
 
+## [Unreleased]
+
+- **Quiz on Face:** saved quiz settings are checked when they are loaded and never put into the page as HTML.
+- **Makefile:** `$(patsubst …)` keeps `$&` and similar characters in a file name as they are, like GNU make.
+- `SECURITY.md`: how to report a security problem privately. The four CodeQL code scanning alerts are fixed.
+
 ## [1.1.0] — 2026-12-21 · firmware updates over WiFi
 
 ### The robot (firmware 1.1.0)

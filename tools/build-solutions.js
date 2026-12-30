@@ -76,7 +76,7 @@ const IDEA = {
   'memory/01': 'At most size − 1 characters and always a `\\0`. Return strlen(src): if it is ≥ size, the text was cut.'
 };
 
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const md = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
 // small C highlighter (done here, so the page needs no script for it)
 const KW = new Set('auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while bool uint8_t int8_t uint16_t int16_t uint32_t int32_t size_t NULL'.split(' '));

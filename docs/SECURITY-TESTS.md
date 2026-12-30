@@ -109,6 +109,8 @@ Use `tests/mock-robot.js` as a template for a small attacker script, on a networ
 | 6.7 | Settings → Actions → "Fork pull request workflows": require approval | ⬜ |
 | 6.8 | `wifi_secrets.h` (your WiFi password) can't be committed | ✅ in `.gitignore` |
 | 6.9 | no tokens, keys or passwords in the whole git history | ✅ 18-12 |
+| 6.10 | Code scanning (CodeQL default setup: actions, C/C++, JavaScript, Python) has no open alerts | 🔧 30-12: 4 alerts, fixed (quiz settings put into HTML, `patsubst` in `make.js`, `tools/build-solutions.js`, `tools/build-pages.py`) |
+| 6.11 | people can report a problem privately: `SECURITY.md` + private vulnerability reporting | ✅ 30-12 |
 
 ## 7. Firmware updates (1.1.0)
 

@@ -29,7 +29,12 @@
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function today() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function loadCfg() { try { return Object.assign({}, DEFAULT_CFG, JSON.parse(localStorage.getItem(LS_CFG) || '{}')); } catch (e) { return Object.assign({}, DEFAULT_CFG); } }
+  function loadCfg() {
+    var c;
+    try { c = Object.assign({}, DEFAULT_CFG, JSON.parse(localStorage.getItem(LS_CFG) || '{}')); } catch (e) { c = Object.assign({}, DEFAULT_CFG); }
+    c.count = Math.max(3, Math.min(20, Math.round(+c.count) || DEFAULT_CFG.count));   // saved text never reaches the page as HTML
+    return c;
+  }
   function saveCfg(c) { try { localStorage.setItem(LS_CFG, JSON.stringify(c)); } catch (e) {} }
   function loadHist() { try { return JSON.parse(localStorage.getItem(LS_HIST) || '[]'); } catch (e) { return []; } }
   function pushHist(r) { try { var h = loadHist(); h.push(r); if (h.length > 40) h = h.slice(-40); localStorage.setItem(LS_HIST, JSON.stringify(h)); } catch (e) {} }
@@ -124,7 +129,7 @@
       + '<option value="bank"' + (cfg.source === 'bank' ? ' selected' : '') + '>Quiz bank only</option>'
       + '</select></div>'
       + '<div class="fm-row"><label>Topic</label><select class="fm-unit">' + unitOptions + '</select><span class="fm-unit-n"></span></div>'
-      + '<div class="fm-row"><label>Questions</label><input type="range" min="3" max="20" step="1" class="fm-count" value="' + cfg.count + '"/><span class="fm-count-v">' + cfg.count + '</span></div>'
+      + '<div class="fm-row"><label>Questions</label><input type="range" min="3" max="20" step="1" class="fm-count"/><span class="fm-count-v"></span></div>'
       + '<div class="fm-hist"></div>'
       + '<div class="fm-foot"><button class="btn fm-cancel">Cancel</button><button class="btn btn-primary fm-start">▶ Start</button></div>'
       + '</div>';
@@ -132,6 +137,7 @@
     this.modal = m;
     var src = m.querySelector('.fm-src'), unit = m.querySelector('.fm-unit'), count = m.querySelector('.fm-count');
     var cv = m.querySelector('.fm-count-v'), uv = m.querySelector('.fm-unit-n');
+    count.value = cfg.count; cv.textContent = count.value;
     function syncN() {
       if (!SH.QuizBank) { uv.textContent = ''; return; }
       var pool = SH.QuizBank.pick({ source: src.value, unit: unit.value, count: 999 });
@@ -148,7 +154,7 @@
     };
     // show last 3 results
     var h = loadHist().slice(-3).reverse();
-    m.querySelector('.fm-hist').innerHTML = h.length ? '<div class="fm-stat"><b>Recent:</b> ' + h.map(function (r) { return r.score + '/' + r.total; }).join(' · ') + '</div>' : '';
+    m.querySelector('.fm-hist').innerHTML = h.length ? '<div class="fm-stat"><b>Recent:</b> ' + h.map(function (r) { return +r.score + '/' + +r.total; }).join(' · ') + '</div>' : '';
   };
 
   // ---------------- widget (side panel preview + end summary) ----------------

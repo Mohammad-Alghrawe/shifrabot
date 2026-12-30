@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const { src, ROOT } = require('../tools/app-files');
 global.window = global;
-for (const f of ['face.js', 'cc.js', 'vm.js', 'missions.js', 'linker.js']) vm.runInThisContext(fs.readFileSync(src(f), 'utf8'), { filename: f });
+for (const f of ['face.js', 'cc.js', 'vm.js', 'missions.js', 'linker.js', 'make.js']) vm.runInThisContext(fs.readFileSync(src(f), 'utf8'), { filename: f });
 const LK = ShifraBot.Linker, M = ShifraBot.Missions;
 let fails = 0;
 const ok = (name, cond, info) => { if (cond) console.log('ok   ' + name); else { fails++; console.log('FAIL ' + name + (info ? ' — ' + info : '')); } };
@@ -67,5 +67,10 @@ ok('#define stays in its file', r.b.ok, JSON.stringify(r.b.errors));
 // conditionals
 r = run({ 'main.c': '#define DEBUG\n#include <unistd.h>\nint main(void)\n{\n#ifdef DEBUG\n    write(1, "D", 1);\n#else\n    write(1, "R", 1);\n#endif\n#if 0\n    this is not compiled\n#endif\n    return (0);\n}\n' });
 ok('#ifdef / #else / #if 0', r.b.ok && r.out === 'D', JSON.stringify(r.out) + JSON.stringify(r.b.errors));
+// Makefile $(patsubst): same results as GNU make (only the first % is the stem; $& in a file name is plain text)
+const mk = s => ShifraBot.Make.expand(s, {}, {}, []);
+ok('patsubst', mk('$(patsubst %.c,%.o,a.c b.c x.h)') === 'a.o b.o x.h', mk('$(patsubst %.c,%.o,a.c b.c x.h)'));
+ok('patsubst: only the first %', mk('$(patsubst %.c,obj/%/%.o,a.c)') === 'obj/a/%.o', mk('$(patsubst %.c,obj/%/%.o,a.c)'));
+ok('patsubst: $& in a name', mk('$(patsubst %.c,%.o,a$$&b.c)') === 'a$&b.o', mk('$(patsubst %.c,%.o,a$$&b.c)'));
 console.log(fails ? fails + ' FAILED' : 'all good');
 process.exit(fails ? 1 : 0);
